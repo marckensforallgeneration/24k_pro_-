@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
  background:#050505;
@@ -110,9 +105,7 @@ header p{
  margin-bottom:12px;
 }
 
-.contact p{
- color:#aaa;
-}
+.contact p{color:#aaa}
 
 .contact a{
  display:inline-block;
@@ -171,55 +164,47 @@ Instagram
 <footer>© 2026 24K_PRO SHOP</footer>
 
 <script>
-
-// SUPABASE CONNECTION
-
 const SUPABASE_URL =
 "https://ncitweqrtjtczpleufaj.supabase.co";
 
 const SUPABASE_KEY =
-"YOUR_SUPABASE_PUBLISHABLE_KEY";
+"sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn";
 
 const db = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-const container =
-document.getElementById("products");
-
-const search =
-document.getElementById("search");
+const container = document.getElementById("products");
+const search = document.getElementById("search");
 
 let products = [];
 
-// DISPLAY PRODUCTS
-
 function showProducts(items){
-
- container.innerHTML = "";
+ container.replaceChildren();
 
  if(!items.length){
-  container.innerHTML =
-  '<p class="message">No products found.</p>';
+  const msg = document.createElement("p");
+  msg.className = "message";
+  msg.textContent = "No products found.";
+  container.append(msg);
   return;
  }
 
  items.forEach(product=>{
-
   const card = document.createElement("div");
   card.className = "product";
 
   const img = document.createElement("img");
-
-  img.src = product.image_url ||
-  "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
-
   img.alt = product.name || "Product";
 
-  img.onerror = function(){
-   this.src =
+  img.src = product.image_url ||
    "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
+
+  img.onerror = ()=>{
+   img.onerror = null;
+   img.src =
+    "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
   };
 
   const name = document.createElement("h3");
@@ -231,66 +216,50 @@ function showProducts(items){
   const amount = Number(product.price);
 
   price.textContent =
+   product.price !== null &&
+   product.price !== "" &&
    Number.isFinite(amount)
    ? "$" + amount.toFixed(2)
    : "Contact for price";
 
   card.append(img,name,price);
-
-  container.appendChild(card);
-
+  container.append(card);
  });
-
 }
 
-// LOAD FROM DATABASE
-
 async function loadProducts(){
-
  container.innerHTML =
- '<p class="message">Loading products...</p>';
+  '<p class="message">Loading products...</p>';
 
  const {data,error} = await db
   .from("products")
-  .select("*")
+  .select("id,name,price,image_url")
   .order("id",{ascending:true});
 
  if(error){
-  console.error("Product loading error:",error);
+  console.error(error);
 
   container.innerHTML =
-  '<p class="message">Products could not load. Check your Supabase connection.</p>';
+   '<p class="message">Products could not load. Check your Supabase table permissions.</p>';
 
   return;
  }
 
  products = data || [];
-
  filterProducts();
-
 }
 
-// SEARCH PRODUCTS
-
 function filterProducts(){
-
- const term = search.value.toLowerCase();
+ const term = search.value.trim().toLowerCase();
 
  const filtered = products.filter(product=>
-  (product.name || "")
-  .toLowerCase()
-  .includes(term)
+  (product.name || "").toLowerCase().includes(term)
  );
 
  showProducts(filtered);
-
 }
 
 search.addEventListener("input",filterProducts);
-
-// AUTOMATIC DATABASE UPDATES
-
-loadProducts();
 
 db.channel("shop-products")
  .on(
@@ -306,6 +275,7 @@ db.channel("shop-products")
  )
  .subscribe();
 
+loadProducts();
 </script>
 
 </body>
