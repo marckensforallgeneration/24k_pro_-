@@ -22,96 +22,132 @@ body {
 header {
   text-align: center;
   padding: 35px 15px;
-  background: #111;
-  border-bottom: 1px solid #c9a227;
+  border-bottom: 1px solid #333;
 }
 
-header h1 {
-  color: #d6b64c;
-  font-size: 36px;
+.logo {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 3px;
 }
 
 header p {
-  margin-top: 10px;
-  color: #ccc;
+  color: #aaa;
+  margin-top: 12px;
+  letter-spacing: 4px;
+  font-size: 12px;
 }
 
-.container {
-  padding: 25px 15px;
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hero h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #aaa;
+}
+
+.products {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
   max-width: 1100px;
   margin: auto;
 }
 
-h2 {
-  color: #d6b64c;
-  margin-bottom: 20px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 16px;
-}
-
 .product {
   background: #151515;
-  border: 1px solid #333;
-  border-radius: 12px;
+  border: 1px solid #444;
   padding: 12px;
-  text-align: center;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.product:nth-child(even) {
+  background: #f5f5f5;
+  color: black;
 }
 
 .product img {
   width: 100%;
-  height: 150px;
+  height: 170px;
   object-fit: cover;
-  border-radius: 8px;
-  background: #292929;
-}
-
-.product h3 {
-  margin: 12px 0 6px;
-}
-
-.price {
-  color: #d6b64c;
-  margin-bottom: 12px;
-}
-
-button {
-  background: #d6b64c;
-  color: black;
-  border: none;
-  padding: 10px 13px;
   border-radius: 6px;
-  cursor: pointer;
-  margin: 4px;
-  font-weight: bold;
-}
-
-.editor {
-  background: #151515;
-  padding: 20px;
-  margin-top: 35px;
-  border-radius: 12px;
-  border: 1px solid #d6b64c;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 6px;
-  border: 1px solid #555;
   background: #222;
+  display: block;
+}
+
+.product input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #888;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+}
+
+.product input[type="file"] {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.product button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  background: #111;
   color: white;
+  border: 1px solid #888;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact {
+  text-align: center;
+  padding: 55px 15px;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+}
+
+.contact h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.contact a {
+  display: inline-block;
+  background: white;
+  color: black;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 5px;
+  font-weight: bold;
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  color: #aaa;
+  padding: 25px;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 350px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -119,155 +155,183 @@ footer {
 <body>
 
 <header>
-  <h1>𝟐𝟒𝐤_𝐩𝐫𝐨</h1>
-  <p>Quality. Style. Everything.</p>
+  <div class="logo">𝟐𝟒𝐤_𝐩𝐫𝐨</div>
+  <p>STYLE • QUALITY • CONFIDENCE</p>
 </header>
 
-<main class="container">
-  <h2>Our Products</h2>
-  <div class="products" id="products"></div>
+<section class="hero">
+  <h2>WELCOME TO 24K_PRO</h2>
+  <p>Discover your next favorite product.</p>
+</section>
 
-  <section class="editor">
-    <h2>Product Manager</h2>
+<section class="products" id="products"></section>
 
-    <input id="productName" placeholder="Product name">
-    <input id="productPrice" placeholder="Product price">
-    <input id="productImage" type="file" accept="image/*">
+<section class="contact">
+  <h2>DM FOR A BETTER PRICE $</h2>
+  <p>Interested in something? Message us on Instagram.</p>
 
-    <button onclick="saveProduct()">Save Product</button>
-    <button onclick="clearForm()">Clear</button>
-
-    <p id="message"></p>
-  </section>
-</main>
+  <a href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/"
+     target="_blank">
+     DM US ON INSTAGRAM
+  </a>
+</section>
 
 <footer>
-  <p>© 2026 24k_pro. All rights reserved.</p>
-  <p>DM us on Instagram to order.</p>
-  <a id="instagramLink" href="https://instagram.com/" 
-     style="color:#d6b64c">Instagram</a>
+  © 2026 24k_pro. All rights reserved.
 </footer>
 
 <script>
-let products = JSON.parse(
-  localStorage.getItem("24k_products") || "[]"
-);
+const MAX_PRODUCTS = 20;
+const container = document.getElementById("products");
 
-let editing = -1;
+let db;
 
-function displayProducts() {
-  const area = document.getElementById("products");
-  area.innerHTML = "";
+const request = indexedDB.open("24kProStore", 1);
 
-  for (let i = 0; i < 20; i++) {
-    const p = products[i];
+request.onupgradeneeded = function(event) {
+  db = event.target.result;
+
+  if (!db.objectStoreNames.contains("products")) {
+    db.createObjectStore("products", { keyPath: "id" });
+  }
+};
+
+request.onsuccess = function(event) {
+  db = event.target.result;
+  showProducts();
+};
+
+request.onerror = function() {
+  alert("Storage could not open. Please try another browser.");
+};
+
+function saveProduct(product) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("products", "readwrite");
+    transaction.objectStore("products").put(product);
+    transaction.oncomplete = resolve;
+    transaction.onerror = reject;
+  });
+}
+
+function getProducts() {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("products", "readonly");
+    const request = transaction.objectStore("products").getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = reject;
+  });
+}
+
+function deleteProduct(id) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("products", "readwrite");
+    transaction.objectStore("products").delete(id);
+    transaction.oncomplete = resolve;
+    transaction.onerror = reject;
+  });
+}
+
+async function resizeImage(file) {
+  const image = await createImageBitmap(file);
+
+  const scale = Math.min(900 / image.width, 900 / image.height, 1);
+  const canvas = document.createElement("canvas");
+
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  return new Promise(resolve => {
+    canvas.toBlob(resolve, "image/jpeg", 0.78);
+  });
+}
+
+async function showProducts() {
+  const saved = await getProducts();
+  const products = new Map(saved.map(item => [item.id, item]));
+
+  container.innerHTML = "";
+
+  for (let i = 1; i <= MAX_PRODUCTS; i++) {
+    const product = products.get(i) || {
+      id: i,
+      name: "",
+      image: null
+    };
 
     const card = document.createElement("div");
     card.className = "product";
 
-    if (!p) {
-      card.innerHTML = `
-        <img alt="Empty product slot">
-        <h3>Coming Soon</h3>
-        <p class="price">Available soon</p>
-      `;
+    const img = document.createElement("img");
+    img.alt = "Product " + i;
+
+    if (product.image) {
+      img.src = URL.createObjectURL(product.image);
     } else {
-      const img = document.createElement("img");
-      img.src = p.image || "";
-      img.alt = p.name;
-
-      const name = document.createElement("h3");
-      name.textContent = p.name;
-
-      const price = document.createElement("p");
-      price.className = "price";
-      price.textContent = p.price;
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-      edit.onclick = () => editProduct(i);
-
-      const del = document.createElement("button");
-      del.textContent = "Delete";
-      del.onclick = () => deleteProduct(i);
-
-      card.append(img, name, price, edit, del);
+      img.alt = "Upload your product picture";
     }
 
-    area.appendChild(card);
+    const name = document.createElement("input");
+    name.type = "text";
+    name.placeholder = "Enter product name";
+    name.value = product.name || "";
+
+    name.addEventListener("change", async () => {
+      product.name = name.value;
+      await saveProduct(product);
+    });
+
+    const upload = document.createElement("input");
+    upload.type = "file";
+    upload.accept = "image/*";
+    upload.setAttribute("aria-label", "Upload product picture");
+
+    upload.addEventListener("change", async () => {
+      const file = upload.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please choose an image.");
+        return;
+      }
+
+      try {
+        const image = await resizeImage(file);
+
+        if (!image) throw new Error("Image could not be processed.");
+
+        product.name = name.value;
+        product.image = image;
+
+        await saveProduct(product);
+        showProducts();
+      } catch {
+        alert("Could not save that picture. Try another image.");
+      }
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "DELETE PRODUCT";
+
+    remove.addEventListener("click", async () => {
+      if (confirm("Delete this product?")) {
+        await deleteProduct(i);
+        showProducts();
+      }
+    });
+
+    card.appendChild(img);
+    card.appendChild(name);
+    card.appendChild(upload);
+    card.appendChild(remove);
+
+    container.appendChild(card);
   }
 }
-
-function saveProduct() {
-  const name = document.getElementById("productName").value.trim();
-  const price = document.getElementById("productPrice").value.trim();
-  const file = document.getElementById("productImage").files[0];
-
-  if (!name || !price) {
-    alert("Enter a product name and price.");
-    return;
-  }
-
-  const save = (image) => {
-    const index = editing >= 0
-      ? editing
-      : products.findIndex(p => !p);
-
-    if (index < 0) {
-      alert("All 20 product spaces are full.");
-      return;
-    }
-
-    products[index] = {
-      name,
-      price,
-      image: image || products[index]?.image || ""
-    };
-
-    localStorage.setItem("24k_products", JSON.stringify(products));
-    clearForm();
-    displayProducts();
-    document.getElementById("message").textContent = "Product saved!";
-  };
-
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = () => save(reader.result);
-    reader.readAsDataURL(file);
-  } else {
-    if (editing < 0) {
-      alert("Choose a product picture.");
-      return;
-    }
-    save("");
-  }
-}
-
-function editProduct(i) {
-  editing = i;
-  document.getElementById("productName").value = products[i].name;
-  document.getElementById("productPrice").value = products[i].price;
-  document.getElementById("message").textContent =
-    "Editing product " + (i + 1);
-}
-
-function deleteProduct(i) {
-  if (!confirm("Delete this product?")) return;
-
-  products.splice(i, 1);
-  localStorage.setItem("24k_products", JSON.stringify(products));
-  clearForm();
-  displayProducts();
-}
-
-function clearForm() {
-  editing = -1;
-  document.getElementById("productName").value = "";
-  document.getElementById("productPrice").value = "";
-  document.getElementById("productImage").value = "";
-}
-
-displayProducts();
 </script>
 
 </body>
