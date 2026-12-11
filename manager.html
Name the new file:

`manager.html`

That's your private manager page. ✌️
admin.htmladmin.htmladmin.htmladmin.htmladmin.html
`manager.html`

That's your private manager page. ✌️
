@@ -1,260 +1,54 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24K PRO X FA7ART PRO</title>
+const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
 
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+const SUPABASE_KEY = "YOUR_SB_PUBLISHABLE_KEY";
 
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #080808;
-  color: white;
-  font-family: 'Poppins', sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 30px 10px;
-  border-bottom: 1px solid #b99a45;
-  margin-bottom: 25px;
-}
-
-header h1 {
-  font-family: 'Black Ops One', cursive;
-  font-size: clamp(22px, 5vw, 35px);
-  color: #d4af37;
-  margin: 0;
-}
-
-header p {
-  color: #aaa;
-  letter-spacing: 3px;
-  font-size: 11px;
-}
-
-.panel {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 22px;
-  background: #151515;
-  border: 1px solid #b99a45;
-  border-radius: 14px;
-}
-
-h2 {
-  color: #d4af37;
-  font-family: 'Black Ops One', cursive;
-  font-size: 20px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #444;
-  border-radius: 7px;
-  background: #252525;
-  color: white;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  background: #d4af37;
-  color: black;
-  font-weight: bold;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.product {
-  background: #202020;
-  border: 1px solid #555;
-  border-radius: 10px;
-  padding: 14px;
-  margin-top: 15px;
-}
-
-.product img {
-  width: 100%;
-  max-height: 230px;
-  object-fit: contain;
-}
-
-.delete {
-  background: #9b2424;
-  color: white;
-}
-
-#manager {
-  display: none;
-}
-
-#message {
-  color: #e0b83e;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <h1>𝟐𝟒𝐤_𝐏𝐑𝐎</h1>
-  <h1>𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</h1>
-  <p>PREMIUM MANAGER PANEL</p>
-</header>
-
-<div class="panel" id="login">
-  <h2>MANAGER LOGIN</h2>
-
-  <input id="username" placeholder="Username">
-  <input id="password" type="password" placeholder="Password">
-
-  <button onclick="login()">ENTER MANAGER</button>
-
-  <p id="message"></p>
-</div>
-
-<div class="panel" id="manager">
-
-  <h2>PRODUCT MANAGEMENT</h2>
-
-  <input id="name" placeholder="Product name">
-  <input id="price" type="number" min="0" step="0.01" placeholder="Product price">
-  <input id="picture" type="file" accept="image/*">
-
-  <button onclick="addProduct()">ADD PRODUCT</button>
-
-  <h2>YOUR PRODUCTS</h2>
-
-  <div id="products"></div>
-
-</div>
-
-<script>
-const MANAGER_USERNAME = "adm24k_PRXFA7ART_PRO";
-
-// Demo only. Replace with a secure authentication system
-// before using this page with real products or collaborators.
-const MANAGER_PASSWORD = "CHANGE_THIS_PASSWORD";
-
-let items = JSON.parse(
-  localStorage.getItem("24k_products") || "[]"
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-function login() {
-  const user = document.getElementById("username").value;
-  const pass = document.getElementById("password").value;
+// Load products
+async function loadProducts() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("id", { ascending: false });
 
-  if (
-    user === MANAGER_USERNAME &&
-    pass === MANAGER_PASSWORD
-  ) {
-    document.getElementById("login").style.display = "none";
-    document.getElementById("manager").style.display = "block";
-    showProducts();
-  } else {
-    document.getElementById("message").textContent =
-      "Incorrect username or password.";
-  }
-}
-
-function save() {
-  try {
-    localStorage.setItem("24k_products", JSON.stringify(items));
-  } catch (error) {
-    alert("Storage is full. Try a smaller picture.");
-  }
-}
-
-function addProduct() {
-  const name = document.getElementById("name").value.trim();
-  const price = document.getElementById("price").value;
-  const file = document.getElementById("picture").files[0];
-
-  if (!name || !price || Number(price) < 0 || !file) {
-    alert("Enter a name, valid price and picture.");
-    return;
+  if (error) {
+    console.error("Error loading products:", error);
+    return [];
   }
 
-  if (!file.type.startsWith("image/")) {
-    alert("Please choose an image.");
-    return;
+  return data;
+}
+
+// Add product
+async function addProduct(name, price, image_url) {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .insert([{ name, price, image_url }])
+    .select();
+
+  if (error) {
+    console.error("Error adding product:", error);
+    return null;
   }
 
-  if (file.size > 500 * 1024) {
-    alert("Please use an image under 500 KB.");
-    return;
+  return data;
+}
+
+// Delete product
+async function deleteProduct(id) {
+  const { error } = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error("Error deleting product:", error);
+    return false;
   }
 
-  const reader = new FileReader();
-
-  reader.onload = function(event) {
-    items.push({
-      id: Date.now(),
-      name: name,
-      price: Number(price),
-      image: event.target.result
-    });
-
-    save();
-    showProducts();
-
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("picture").value = "";
-  };
-
-  reader.readAsDataURL(file);
+  return true;
 }
-
-function deleteProduct(id) {
-  if (!confirm("Delete this product?")) return;
-
-  items = items.filter(item => item.id !== id);
-  save();
-  showProducts();
-}
-
-function showProducts() {
-  const container = document.getElementById("products");
-  container.innerHTML = "";
-
-  items.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "product";
-
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.name;
-
-    const title = document.createElement("h3");
-    title.textContent = item.name;
-
-    const price = document.createElement("p");
-    price.textContent = "$" + item.price.toFixed(2);
-
-    const button = document.createElement("button");
-    button.className = "delete";
-    button.textContent = "DELETE PRODUCT";
-    button.onclick = () => deleteProduct(item.id);
-
-    div.append(img, title, price, button);
-    container.appendChild(div);
-  });
-}
-</script>
-
-</body>
-</html>
