@@ -1,0 +1,4 @@
+content:
+  - name: readme
+    type: file
+    path: README.md
