@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 {
+  color: #d4af37;
+  text-align: center;
+}
+
+.card {
+  background: #171717;
+  padding: 20px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border-radius: 7px;
+  border: none;
+}
+
+button {
+  background: #d4af37;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.product {
+  border-bottom: 1px solid #444;
+  padding: 12px 0;
+}
+
+.product img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+  margin: 8px 0;
+}
+
+.delete {
+  background: #a52a2a;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>MANAGER DASHBOARD</h1>
+
+<div class="card" id="login">
+<h3>Manager Login</h3>
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div id="dashboard" style="display:none">
+
+<div class="card">
+<h3>Add New Product</h3>
+
+<input id="name" placeholder="Product name">
+<input id="price" type="number" placeholder="Price">
+<input id="picture" type="file" accept="image/*">
+
+<button onclick="addProduct()">ADD PRODUCT</button>
+</div>
+
+<div class="card">
+<h3>Products</h3>
+<div id="products"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+const PASSWORD = "iam24fa7";
+
+function login() {
+  if (document.getElementById("password").value === PASSWORD) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    showProducts();
+  } else {
+    alert("Wrong password");
+  }
+}
+
+let products = JSON.parse(localStorage.getItem("products") || "[]");
+
+function save() {
+  localStorage.setItem("products", JSON.stringify(products));
+}
+
+function addProduct() {
+  const name = document.getElementById("name").value.trim();
+  const price = document.getElementById("price").value;
+  const file = document.getElementById("picture").files[0];
+
+  if (!name || !price || !file) {
+    alert("Fill everything in");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    products.push({
+      id: Date.now(),
+      name,
+      price,
+      image: reader.result
+    });
+
+    save();
+    showProducts();
+
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("picture").value = "";
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function deleteProduct(id) {
+  products = products.filter(p => p.id !== id);
+  save();
+  showProducts();
+}
+
+function showProducts() {
+  const area = document.getElementById("products");
+  area.innerHTML = "";
+
+  products.forEach(p => {
+    area.innerHTML += `
+      <div class="product">
+        <img src="${p.image}">
+        <strong>${p.name}</strong>
+        <p>$${p.price}</p>
+        <button class="delete" onclick="deleteProduct(${p.id})">
+          DELETE PRODUCT
+        </button>
+      </div>
+    `;
+  });
+}
+</script>
+</body>
+</html>
