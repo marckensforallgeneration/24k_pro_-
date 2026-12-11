@@ -1,145 +1,93 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manager Dashboard</title>
+<title>24K PRO Manager</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
   background: #080808;
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: Arial;
   padding: 20px;
 }
-
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-
-h1 {
-  color: #d4af37;
-  text-align: center;
-}
-
-.card {
-  background: #171717;
-  padding: 20px;
-  border: 1px solid #444;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
+h1 { color: gold; }
 input, button {
   width: 100%;
   padding: 13px;
   margin: 7px 0;
-  border-radius: 7px;
-  border: none;
+  box-sizing: border-box;
+  border-radius: 8px;
 }
-
 button {
-  background: #d4af37;
-  color: black;
+  background: gold;
+  border: none;
   font-weight: bold;
-  cursor: pointer;
 }
-
 .product {
-  border-bottom: 1px solid #444;
-  padding: 12px 0;
+  border: 1px solid gold;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
 }
-
 .product img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  display: block;
-  margin: 8px 0;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
 }
-
 .delete {
-  background: #a52a2a;
+  background: #b00020;
   color: white;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<h1>MANAGER DASHBOARD</h1>
-
-<div class="card" id="login">
-<h3>Manager Login</h3>
-<input type="password" id="password" placeholder="Enter password">
-<button onclick="login()">LOGIN</button>
-</div>
-
-<div id="dashboard" style="display:none">
-
-<div class="card">
-<h3>Add New Product</h3>
+<h1>24K PRO MANAGER</h1>
+<p>Add and manage your products.</p>
 
 <input id="name" placeholder="Product name">
-<input id="price" type="number" placeholder="Price">
+<input id="price" placeholder="Price ($)" type="number">
 <input id="picture" type="file" accept="image/*">
 
 <button onclick="addProduct()">ADD PRODUCT</button>
-</div>
 
-<div class="card">
-<h3>Products</h3>
+<h2>YOUR PRODUCTS</h2>
 <div id="products"></div>
-</div>
-
-</div>
-</div>
 
 <script>
-const PASSWORD = "iam24fa7";
-
-function login() {
-  if (document.getElementById("password").value === PASSWORD) {
-    document.getElementById("login").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
-    showProducts();
-  } else {
-    alert("Wrong password");
-  }
-}
-
-let products = JSON.parse(localStorage.getItem("products") || "[]");
+let products = JSON.parse(
+  localStorage.getItem("24kProducts") || "[]"
+);
 
 function save() {
-  localStorage.setItem("products", JSON.stringify(products));
+  localStorage.setItem(
+    "24kProducts",
+    JSON.stringify(products)
+  );
 }
 
 function addProduct() {
-  const name = document.getElementById("name").value.trim();
+  const name = document.getElementById("name").value;
   const price = document.getElementById("price").value;
   const file = document.getElementById("picture").files[0];
 
   if (!name || !price || !file) {
-    alert("Fill everything in");
+    alert("Fill everything first!");
     return;
   }
 
   const reader = new FileReader();
 
-  reader.onload = function() {
+  reader.onload = function(e) {
     products.push({
-      id: Date.now(),
-      name,
-      price,
-      image: reader.result
+      name: name,
+      price: price,
+      image: e.target.result
     });
 
     save();
@@ -153,29 +101,41 @@ function addProduct() {
   reader.readAsDataURL(file);
 }
 
-function deleteProduct(id) {
-  products = products.filter(p => p.id !== id);
+function deleteProduct(index) {
+  products.splice(index, 1);
   save();
   showProducts();
 }
 
 function showProducts() {
-  const area = document.getElementById("products");
-  area.innerHTML = "";
+  const container = document.getElementById("products");
+  container.innerHTML = "";
 
-  products.forEach(p => {
-    area.innerHTML += `
-      <div class="product">
-        <img src="${p.image}">
-        <strong>${p.name}</strong>
-        <p>$${p.price}</p>
-        <button class="delete" onclick="deleteProduct(${p.id})">
-          DELETE PRODUCT
-        </button>
-      </div>
-    `;
+  products.forEach((p, i) => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const img = document.createElement("img");
+    img.src = p.image;
+
+    const title = document.createElement("h3");
+    title.textContent = p.name;
+
+    const price = document.createElement("p");
+    price.textContent = "$" + p.price;
+
+    const del = document.createElement("button");
+    del.textContent = "DELETE";
+    del.className = "delete";
+    del.onclick = () => deleteProduct(i);
+
+    item.append(img, title, price, del);
+    container.appendChild(item);
   });
 }
+
+showProducts();
 </script>
+
 </body>
 </html>
