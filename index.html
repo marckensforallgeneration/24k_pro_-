@@ -2,219 +2,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>𝟐𝟒𝐤_𝐩𝐫𝐨</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24k_pro</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #080808;
-            color: white;
-        }
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-        header {
-            padding: 25px;
-            text-align: center;
-            border-bottom: 1px solid #222;
-        }
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #111;
+  border-bottom: 1px solid #c9a227;
+}
 
-        header h1 {
-            font-size: 32px;
-            color: gold;
-            letter-spacing: 2px;
-        }
+header h1 {
+  color: #d6b64c;
+  font-size: 36px;
+}
 
-        nav {
-            text-align: center;
-            padding: 20px;
-        }
+header p {
+  margin-top: 10px;
+  color: #ccc;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-            font-size: 15px;
-        }
+.container {
+  padding: 25px 15px;
+  max-width: 1100px;
+  margin: auto;
+}
 
-        nav a:hover {
-            color: gold;
-        }
+h2 {
+  color: #d6b64c;
+  margin-bottom: 20px;
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-        }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+}
 
-        .hero h2 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
+.product {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
 
-        .hero span {
-            color: gold;
-        }
+.product img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #292929;
+}
 
-        .hero p {
-            color: #aaa;
-            font-size: 17px;
-            margin-bottom: 30px;
-        }
+.product h3 {
+  margin: 12px 0 6px;
+}
 
-        .btn {
-            background: gold;
-            color: black;
-            padding: 14px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.price {
+  color: #d6b64c;
+  margin-bottom: 12px;
+}
 
-        section {
-            padding: 65px 20px;
-            text-align: center;
-        }
+button {
+  background: #d6b64c;
+  color: black;
+  border: none;
+  padding: 10px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px;
+  font-weight: bold;
+}
 
-        section h2 {
-            color: gold;
-            margin-bottom: 20px;
-        }
+.editor {
+  background: #151515;
+  padding: 20px;
+  margin-top: 35px;
+  border-radius: 12px;
+  border: 1px solid #d6b64c;
+}
 
-        .about p {
-            color: #bbb;
-            max-width: 550px;
-            margin: auto;
-            line-height: 1.8;
-        }
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #222;
+  color: white;
+}
 
-        .projects {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .project {
-            background: #151515;
-            border: 1px solid #292929;
-            border-radius: 15px;
-            padding: 30px;
-            width: 260px;
-        }
-
-        .project h3 {
-            color: gold;
-            margin-bottom: 12px;
-        }
-
-        .project p {
-            color: #aaa;
-        }
-
-        footer {
-            padding: 25px;
-            text-align: center;
-            color: #777;
-            border-top: 1px solid #222;
-        }
-
-        @media(max-width: 600px) {
-            .hero h2 {
-                font-size: 34px;
-            }
-        }
-    </style>
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>𝟐𝟒𝐤_𝐩𝐫𝐨</h1>
-    </header>
+<header>
+  <h1>𝟐𝟒𝐤_𝐩𝐫𝐨</h1>
+  <p>Quality. Style. Everything.</p>
+</header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<main class="container">
+  <h2>Our Products</h2>
+  <div class="products" id="products"></div>
 
-    <div class="hero" id="home">
-        <h2>WELCOME TO <span>𝟐𝟒𝐤_𝐩𝐫𝐨</span></h2>
-        <p>Creativity. Passion. Excellence.</p>
-        <a href="#about" class="btn">Explore More</a>
-    </div>
+  <section class="editor">
+    <h2>Product Manager</h2>
 
-    <section class="about" id="about">
-        <h2>ABOUT ME</h2>
-        <p>
-            Welcome to my personal portfolio.
-            This is where I share my creativity,
-            projects and ideas. Stay tuned for more.
-        </p>
-    </section>
+    <input id="productName" placeholder="Product name">
+    <input id="productPrice" placeholder="Product price">
+    <input id="productImage" type="file" accept="image/*">
 
-    <section id="projects">
-        <h2>MY PROJECTS</h2>
+    <button onclick="saveProduct()">Save Product</button>
+    <button onclick="clearForm()">Clear</button>
 
-        <div class="projects">
-            <div class="project">
-                <h3>24k_pro Website</h3>
-<p>My personal website and creative portfolio.</p>
-               
-            </div>
+    <p id="message"></p>
+  </section>
+</main>
 
-            <div class="project">
-                <h3>Project 02</h3>
-                <p>More projects coming soon.</p>
-            </div>
+<footer>
+  <p>© 2026 24k_pro. All rights reserved.</p>
+  <p>DM us on Instagram to order.</p>
+  <a id="instagramLink" href="https://instagram.com/" 
+     style="color:#d6b64c">Instagram</a>
+</footer>
 
-            <div class="project">
-                <h3>Project 03</h3>
-                <p>Building something different.</p>
-            </div>
-        </div>
-    </section>
+<script>
+let products = JSON.parse(
+  localStorage.getItem("24k_products") || "[]"
+);
 
-    <section id="contact">
-        <h2>CONTACT</h2>
-        <p>Thanks for visiting 𝟐𝟒𝐤_𝐩𝐫𝐨.</p>
-    </section>
+let editing = -1;
 
-    <footer>
-        © 2026 𝟐𝟒𝐤_𝐩𝐫𝐨. All Rights Reserved.
-    </footer>
+function displayProducts() {
+  const area = document.getElementById("products");
+  area.innerHTML = "";
 
-<section id="shop" style="padding:60px 20px; text-align:center; background:#111; color:white;">
-  <h1 style="font-size:38px;">24K PRO SHOP</h1>
-  <p>Discover what we're selling.</p>
+  for (let i = 0; i < 20; i++) {
+    const p = products[i];
 
-  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:25px; margin-top:35px;">
+    const card = document.createElement("div");
+    card.className = "product";
 
-    <div style="background:#222; padding:20px; border-radius:15px; width:250px;">
-      <img src="https://placehold.co/300x250?text=Your+Product"
-      alt="Product photo" style="width:100%; border-radius:10px;">
-      <h2>Product Name</h2>
-      <p>$0.00</p>
-      <a href="https://instagram.com/"
-      style="display:inline-block; background:white; color:black; padding:12px 20px; border-radius:8px; text-decoration:none;">
-      DM TO BUY
-      </a>
-    </div>
+    if (!p) {
+      card.innerHTML = `
+        <img alt="Empty product slot">
+        <h3>Coming Soon</h3>
+        <p class="price">Available soon</p>
+      `;
+    } else {
+      const img = document.createElement("img");
+      img.src = p.image || "";
+      img.alt = p.name;
 
-  </div>
-</section>
+      const name = document.createElement("h3");
+      name.textContent = p.name;
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = p.price;
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.onclick = () => editProduct(i);
+
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.onclick = () => deleteProduct(i);
+
+      card.append(img, name, price, edit, del);
+    }
+
+    area.appendChild(card);
+  }
+}
+
+function saveProduct() {
+  const name = document.getElementById("productName").value.trim();
+  const price = document.getElementById("productPrice").value.trim();
+  const file = document.getElementById("productImage").files[0];
+
+  if (!name || !price) {
+    alert("Enter a product name and price.");
+    return;
+  }
+
+  const save = (image) => {
+    const index = editing >= 0
+      ? editing
+      : products.findIndex(p => !p);
+
+    if (index < 0) {
+      alert("All 20 product spaces are full.");
+      return;
+    }
+
+    products[index] = {
+      name,
+      price,
+      image: image || products[index]?.image || ""
+    };
+
+    localStorage.setItem("24k_products", JSON.stringify(products));
+    clearForm();
+    displayProducts();
+    document.getElementById("message").textContent = "Product saved!";
+  };
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => save(reader.result);
+    reader.readAsDataURL(file);
+  } else {
+    if (editing < 0) {
+      alert("Choose a product picture.");
+      return;
+    }
+    save("");
+  }
+}
+
+function editProduct(i) {
+  editing = i;
+  document.getElementById("productName").value = products[i].name;
+  document.getElementById("productPrice").value = products[i].price;
+  document.getElementById("message").textContent =
+    "Editing product " + (i + 1);
+}
+
+function deleteProduct(i) {
+  if (!confirm("Delete this product?")) return;
+
+  products.splice(i, 1);
+  localStorage.setItem("24k_products", JSON.stringify(products));
+  clearForm();
+  displayProducts();
+}
+
+function clearForm() {
+  editing = -1;
+  document.getElementById("productName").value = "";
+  document.getElementById("productPrice").value = "";
+  document.getElementById("productImage").value = "";
+}
+
+displayProducts();
+</script>
 
 </body>
 </html>
