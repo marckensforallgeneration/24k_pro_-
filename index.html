@@ -1,269 +1,69 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24K_PRO SHOP</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 35px 15px;
-  border-bottom: 1px solid #c5a044;
-}
-
-.logo {
-  color: #d4af37;
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.tagline {
-  margin-top: 12px;
-  color: white;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-.search {
-  max-width: 650px;
-  padding: 20px;
-  margin: auto;
-}
-
-.search input {
-  width: 100%;
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid #d4af37;
-  font-size: 16px;
-}
-
-.intro {
-  text-align: center;
-  padding: 25px 15px;
-  line-height: 1.8;
-}
-
-.intro h2 {
-  color: #d4af37;
-  margin-bottom: 10px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  padding: 15px;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.product {
-  background: #171717;
-  border: 1px solid #444;
-  border-radius: 10px;
-  overflow: hidden;
-  text-align: center;
-  padding-bottom: 15px;
-}
-
-.product img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  background: #292929;
-}
-
-.product h3 {
-  padding: 12px 5px 7px;
-}
-
-.price {
-  color: #d4af37;
-  font-weight: bold;
-  padding: 5px;
-}
-
-.order {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 10px 16px;
-  background: #d4af37;
-  color: black;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
-  font-size: 12px;
-}
-
-.contact {
-  text-align: center;
-  padding: 35px 15px;
-  margin-top: 30px;
-  background: #171717;
-  border-top: 1px solid #d4af37;
-  line-height: 2;
-}
-
-.contact h2 {
-  color: #d4af37;
-}
-
-.contact a {
-  color: #d4af37;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #888;
-  font-size: 12px;
-}
-
-@media (min-width: 700px) {
-  .products {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏</div>
-  <div class="tagline">BLACK • WHITE • GOLD</div>
-</header>
-
-<div class="search">
-  <input
-    type="search"
-    id="search"
-    placeholder="SEARCH FOR PRODUCTS..."
-    oninput="searchProducts()"
-  >
-</div>
-
-<section class="intro">
-  <h2>WELCOME TO 24K_PRO</h2>
-  <p>DM US AND TELL US HOW YOU WANT IT.</p>
-  <p>QUALITY • STYLE • EVERYTHING</p>
-</section>
-
-<div class="products" id="products"></div>
-
-<section class="contact">
-  <h2>CONTACT US</h2>
-  <p>510-484-2756</p>
-  <p>DM US AND TELL US HOW YOU WANT IT.</p>
-  <p><a href="sms:5104842756">SEND US A MESSAGE</a></p>
-  <p><a href="tel:5104842756">CALL US</a></p>
-</section>
-
-<footer>
-  © 2026 24K_PRO SHOP. ALL RIGHTS RESERVED.
-</footer>
-
-<script>
-
-// YOUR 20 PRODUCT SPACES
-// Add name, price and picture path.
-// Delete a whole line to remove a product.
-
 const PRODUCTS = [
-  {name:"Product 1", price:"", image:""},
-  {name:"Product 2", price:"", image:""},
-  {name:"Product 3", price:"", image:""},
-  {name:"Product 4", price:"", image:""},
-  {name:"Product 5", price:"", image:""},
-  {name:"Product 6", price:"", image:""},
-  {name:"Product 7", price:"", image:""},
-  {name:"Product 8", price:"", image:""},
-  {name:"Product 9", price:"", image:""},
-  {name:"Product 10", price:"", image:""},
-  {name:"Product 11", price:"", image:""},
-  {name:"Product 12", price:"", image:""},
-  {name:"Product 13", price:"", image:""},
-  {name:"Product 14", price:"", image:""},
-  {name:"Product 15", price:"", image:""},
-  {name:"Product 16", price:"", image:""},
-  {name:"Product 17", price:"", image:""},
-  {name:"Product 18", price:"", image:""},
-  {name:"Product 19", price:"", image:""},
-  {name:"Product 20", price:"", image:""}
+ {name:"Product 1",price:"$25",image:""},
+ {name:"Product 2",price:"$25",image:""},
+ {name:"Product 3",price:"$25",image:""},
+ {name:"Product 4",price:"$25",image:""},
+ {name:"Product 5",price:"$25",image:""},
+ {name:"Product 6",price:"$25",image:""},
+ {name:"Product 7",price:"$25",image:""},
+ {name:"Product 8",price:"$25",image:""},
+ {name:"Product 9",price:"$25",image:""},
+ {name:"Product 10",price:"$25",image:""},
+ {name:"Product 11",price:"$25",image:""},
+ {name:"Product 12",price:"$25",image:""},
+ {name:"Product 13",price:"$25",image:""},
+ {name:"Product 14",price:"$25",image:""},
+ {name:"Product 15",price:"$25",image:""},
+ {name:"Product 16",price:"$25",image:""},
+ {name:"Product 17",price:"$25",image:""},
+ {name:"Product 18",price:"$25",image:""},
+ {name:"Product 19",price:"$25",image:""},
+ {name:"Product 20",price:"$25",image:""}
 ];
 
-function displayProducts(items) {
-  const container = document.getElementById("products");
-  container.innerHTML = "";
+const INSTAGRAM = "YOUR_INSTAGRAM_USERNAME";
 
-  if (items.length === 0) {
-    container.textContent = "NO PRODUCTS FOUND.";
-    return;
-  }
+function showProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const area=document.getElementById("products");
+ area.innerHTML="";
 
-  items.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "product";
+ const filtered=PRODUCTS.filter(p=>p.name.toLowerCase().includes(search));
 
-    const img = document.createElement("img");
-    img.alt = product.name;
+ if(!filtered.length){
+  area.innerHTML='<div class="empty">No products found.</div>';
+  return;
+ }
 
-    if (product.image) {
-      img.src = product.image;
-    } else {
-      img.alt = "Picture coming soon";
-    }
+ filtered.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
 
-    const name = document.createElement("h3");
-    name.textContent = product.name;
+  const img=document.createElement("img");
+  img.src=p.image || "https://placehold.co/400x400/222/fff?text=Add+Photo";
+  img.alt=p.name;
 
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = product.price
-      ? "$" + product.price
-      : "PRICE COMING SOON";
+  const info=document.createElement("div");
+  info.className="info";
 
-    const order = document.createElement("a");
-    order.className = "order";
-    order.href = "sms:5104842756";
-    order.textContent = "DM TO ORDER";
+  const name=document.createElement("h3");
+  name.textContent=p.name;
 
-    card.append(img, name, price, order);
-    container.appendChild(card);
-  });
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price;
+
+  const order=document.createElement("a");
+  order.className="order";
+  order.textContent="ORDER ON INSTAGRAM";
+  order.href="https://instagram.com/"+INSTAGRAM;
+  order.target="_blank";
+
+  info.append(name,price,order);
+  card.append(img,info);
+  area.append(card);
+ });
 }
 
-function searchProducts() {
-  const term = document.getElementById("search")
-    .value.toLowerCase();
-
-  const results = PRODUCTS.filter(product =>
-    product.name.toLowerCase().includes(term)
-  );
-
-  displayProducts(results);
-}
-
-displayProducts(PRODUCTS);
-
-</script>
-
-</body>
-</html>
+showProducts();
