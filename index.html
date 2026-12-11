@@ -1,11 +1,312 @@
-<div class="product-card">
-  <img src="goat-wallpaper.jpg" alt="Goat Wallpaper">
 
-  <h3>Goat Wallpaper</h3>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24K_PRO SHOP</title>
 
-  <p class="price">$2.56</p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <button onclick="buyProduct('Goat Wallpaper', 2.56)">
-    Buy Now
-  </button>
-</div>
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ background:#050505;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ text-align:center;
+ padding:40px 15px;
+ border-bottom:1px solid #b99a50;
+}
+
+.logo{
+ font-family:Georgia,serif;
+ font-size:35px;
+ letter-spacing:4px;
+ color:#d4b15c;
+ font-weight:bold;
+}
+
+header p{
+ margin-top:12px;
+ font-size:11px;
+ letter-spacing:3px;
+ color:#aaa;
+}
+
+.search{
+ display:block;
+ width:90%;
+ max-width:450px;
+ padding:13px;
+ margin:25px auto;
+ background:#111;
+ border:1px solid #b99a50;
+ border-radius:5px;
+ color:white;
+ outline:none;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:18px;
+ max-width:1100px;
+ padding:20px;
+ margin:auto;
+}
+
+.product{
+ background:#111;
+ border:1px solid #333;
+ border-radius:8px;
+ padding:12px;
+ text-align:center;
+ transition:.2s;
+}
+
+.product:hover{
+ border-color:#d4b15c;
+ transform:translateY(-3px);
+}
+
+.product img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:5px;
+ background:#080808;
+}
+
+.product h3{
+ margin:12px 0;
+ color:#d4b15c;
+ font-size:15px;
+}
+
+.price{
+ margin-bottom:10px;
+ font-weight:bold;
+ color:white;
+}
+
+.contact{
+ text-align:center;
+ padding:40px 15px;
+ border-top:1px solid #333;
+ margin-top:30px;
+}
+
+.contact h2{
+ color:#d4b15c;
+ margin-bottom:12px;
+}
+
+.contact p{
+ color:#aaa;
+}
+
+.contact a{
+ display:inline-block;
+ margin-top:20px;
+ padding:12px 25px;
+ border:1px solid #d4b15c;
+ color:#d4b15c;
+ text-decoration:none;
+ border-radius:5px;
+}
+
+footer{
+ text-align:center;
+ padding:20px;
+ color:#777;
+ font-size:12px;
+}
+
+.message{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1 class="logo">24K_PRO SHOP</h1>
+<p>QUALITY • STYLE • EXCELLENCE</p>
+</header>
+
+<input
+ class="search"
+ id="search"
+ type="text"
+ placeholder="Search products..."
+>
+
+<main class="products" id="products">
+<p class="message">Loading products...</p>
+</main>
+
+<section class="contact">
+<h2>LET'S TALK ABOUT THE PRICE</h2>
+<p>Interested in something? Contact us on Instagram.</p>
+
+<a href="https://www.instagram.com/"
+target="_blank"
+rel="noopener">
+Instagram
+</a>
+</section>
+
+<footer>© 2026 24K_PRO SHOP</footer>
+
+<script>
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+"https://ncitweqrtjtczpleufaj.supabase.co";
+
+const SUPABASE_KEY =
+"YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const container =
+document.getElementById("products");
+
+const search =
+document.getElementById("search");
+
+let products = [];
+
+// DISPLAY PRODUCTS
+
+function showProducts(items){
+
+ container.innerHTML = "";
+
+ if(!items.length){
+  container.innerHTML =
+  '<p class="message">No products found.</p>';
+  return;
+ }
+
+ items.forEach(product=>{
+
+  const card = document.createElement("div");
+  card.className = "product";
+
+  const img = document.createElement("img");
+
+  img.src = product.image_url ||
+  "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
+
+  img.alt = product.name || "Product";
+
+  img.onerror = function(){
+   this.src =
+   "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
+  };
+
+  const name = document.createElement("h3");
+  name.textContent = product.name || "Product";
+
+  const price = document.createElement("p");
+  price.className = "price";
+
+  const amount = Number(product.price);
+
+  price.textContent =
+   Number.isFinite(amount)
+   ? "$" + amount.toFixed(2)
+   : "Contact for price";
+
+  card.append(img,name,price);
+
+  container.appendChild(card);
+
+ });
+
+}
+
+// LOAD FROM DATABASE
+
+async function loadProducts(){
+
+ container.innerHTML =
+ '<p class="message">Loading products...</p>';
+
+ const {data,error} = await db
+  .from("products")
+  .select("*")
+  .order("id",{ascending:true});
+
+ if(error){
+  console.error("Product loading error:",error);
+
+  container.innerHTML =
+  '<p class="message">Products could not load. Check your Supabase connection.</p>';
+
+  return;
+ }
+
+ products = data || [];
+
+ filterProducts();
+
+}
+
+// SEARCH PRODUCTS
+
+function filterProducts(){
+
+ const term = search.value.toLowerCase();
+
+ const filtered = products.filter(product=>
+  (product.name || "")
+  .toLowerCase()
+  .includes(term)
+ );
+
+ showProducts(filtered);
+
+}
+
+search.addEventListener("input",filterProducts);
+
+// AUTOMATIC DATABASE UPDATES
+
+loadProducts();
+
+db.channel("shop-products")
+ .on(
+  "postgres_changes",
+  {
+   event:"*",
+   schema:"public",
+   table:"products"
+  },
+  ()=>{
+   loadProducts();
+  }
+ )
+ .subscribe();
+
+</script>
+
+</body>
+</html>
