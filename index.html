@@ -1,33 +1,41 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24K PRO | Manager</title>
+<title>24K PRO SHOP</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
- margin:0;
- background:#000;
- color:#fff;
+ background:#050505;
+ color:white;
  font-family:Arial,sans-serif;
 }
 
 header{
  padding:22px;
- background:#050505;
- border-bottom:1px solid #333;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ background:#080808;
+ border-bottom:1px solid #292929;
+ text-align:center;
 }
 
-h1,h2,h3{color:white}
+header h1{
+ font-size:28px;
+ letter-spacing:3px;
+}
+
+header p{
+ color:#aaa;
+ margin-top:7px;
+ font-size:12px;
+ letter-spacing:2px;
+}
 
 main{
  max-width:1100px;
@@ -35,91 +43,74 @@ main{
  padding:15px;
 }
 
-.panel{
- background:#080808;
- border:1px solid #333;
- border-radius:14px;
- padding:20px;
- margin-bottom:20px;
+.intro{
+ text-align:center;
+ margin:35px 0;
 }
 
-input{
- width:100%;
- padding:14px;
- margin:8px 0;
- background:#111;
- color:white;
- border:1px solid #444;
- border-radius:8px;
+.intro h2{
+ font-size:27px;
+ margin-bottom:10px;
 }
 
-input:focus{
- outline:1px solid white;
-}
+.intro p{color:#999}
 
-button{
- background:white;
- color:black;
- border:1px solid white;
- padding:13px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:hover{background:#ccc}
-
-.danger{
- background:#222;
- color:white;
- border-color:#555;
-}
-
-.secondary{
- background:#111;
- color:white;
- border-color:#444;
+#products{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:18px;
 }
 
 .product{
- display:flex;
- gap:15px;
- align-items:center;
- border-bottom:1px solid #292929;
- padding:15px 0;
- flex-wrap:wrap;
+ background:#101010;
+ border:1px solid #292929;
+ border-radius:12px;
+ overflow:hidden;
 }
 
 .product img{
- width:65px;
- height:65px;
+ width:100%;
+ aspect-ratio:1/1;
  object-fit:cover;
- border-radius:8px;
- background:#222;
+ background:#191919;
+ display:block;
 }
 
 .product-info{
- flex:1;
- min-width:130px;
+ padding:15px;
 }
 
-.actions{
- display:flex;
- gap:7px;
+.product-info h3{
+ font-size:17px;
+ margin-bottom:9px;
 }
 
-.actions button{
- width:auto;
- padding:10px;
+.price{
+ font-size:18px;
+ font-weight:bold;
 }
 
-#dashboard,#logout{display:none}
+.status{
+ color:#999;
+ text-align:center;
+ padding:25px;
+ grid-column:1/-1;
+}
 
-#message,#loginMessage{color:#ccc}
+footer{
+ border-top:1px solid #292929;
+ padding:25px;
+ text-align:center;
+ color:#777;
+ margin-top:50px;
+ font-size:13px;
+}
 
-@media(max-width:600px){
- .product{align-items:flex-start}
- .actions{width:100%}
+@media(max-width:450px){
+ #products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
 }
 </style>
 </head>
@@ -128,55 +119,25 @@ button:hover{background:#ccc}
 
 <header>
 <h1>👑 24K PRO</h1>
-<button id="logout" onclick="logout()">Logout</button>
+<p>OFFICIAL SHOP</p>
 </header>
 
 <main>
 
-<section class="panel" id="login">
-<h2>Manager Login</h2>
-<p>Sign in to manage 24K PRO.</p>
-
-<input id="email" type="email" placeholder="Manager email">
-<input id="password" type="password" placeholder="Password">
-
-<button onclick="login()">Login</button>
-<p id="loginMessage"></p>
+<section class="intro">
+<h2>WELCOME TO 24K PRO</h2>
+<p>Discover our latest products.</p>
 </section>
 
-<section id="dashboard">
-
-<div class="panel">
-<h2>Manager Dashboard</h2>
-<p>Welcome to 24K PRO.</p>
-<h3 id="total">Products: 0</h3>
-</div>
-
-<div class="panel">
-<h2 id="formTitle">Add New Product</h2>
-
-<input id="productName" placeholder="Product name">
-<input id="productPrice" type="number" min="0" step="0.01" placeholder="Product price">
-<input id="productImage" type="url" placeholder="Product image URL">
-
-<button onclick="saveProduct()">Save Product</button>
-<button class="secondary" onclick="resetForm()">Cancel</button>
-
-<p id="message"></p>
-</div>
-
-<div class="panel">
-<h2>Your Products</h2>
-
-<button class="secondary" onclick="loadProducts()">
-Refresh Products
-</button>
-
-<div id="products">Loading...</div>
-</div>
-
+<section id="products">
+<div class="status">Loading products...</div>
 </section>
+
 </main>
+
+<footer>
+© 2026 24K PRO. All rights reserved.
+</footer>
 
 <script>
 const SUPABASE_URL =
@@ -190,251 +151,63 @@ const db = window.supabase.createClient(
  SUPABASE_KEY
 );
 
-let editingId = null;
-
-function showDashboard(loggedIn){
- document.getElementById("login").style.display =
- loggedIn ? "none" : "block";
-
- document.getElementById("dashboard").style.display =
- loggedIn ? "block" : "none";
-
- document.getElementById("logout").style.display =
- loggedIn ? "block" : "none";
-}
-
-async function checkLogin(){
- const {data,error} = await db.auth.getSession();
-
- if(error){
-  document.getElementById("loginMessage").textContent =
-  error.message;
-  return;
- }
-
- showDashboard(!!data.session);
-
- if(data.session) loadProducts();
-}
-
-async function login(){
- const email =
- document.getElementById("email").value.trim();
-
- const password =
- document.getElementById("password").value;
-
- const message =
- document.getElementById("loginMessage");
-
- message.textContent = "Signing in...";
-
- const {error} = await db.auth.signInWithPassword({
-  email,
-  password
- });
-
- if(error){
-  message.textContent = error.message;
-  return;
- }
-
- message.textContent = "Login successful!";
- showDashboard(true);
- loadProducts();
-}
-
-async function logout(){
- await db.auth.signOut();
- showDashboard(false);
- resetForm();
-}
-
 async function loadProducts(){
- const container =
- document.getElementById("products");
 
- container.textContent = "Loading products...";
+ const container = document.getElementById("products");
 
  const {data,error} = await db
   .from("products")
-  .select("*")
+  .select("id,name,price,image_url")
   .order("id",{ascending:false});
 
  if(error){
-  container.textContent = error.message;
+  container.innerHTML =
+   '<div class="status">Unable to load products.</div>';
+  console.error(error);
   return;
  }
 
- document.getElementById("total").textContent =
- "Products: " + data.length;
-
  container.replaceChildren();
 
- if(data.length === 0){
-  container.textContent = "No products yet.";
+ if(!data || data.length === 0){
+  container.innerHTML =
+   '<div class="status">No products available yet.</div>';
   return;
  }
 
  data.forEach(product => {
-  const item = document.createElement("div");
-  item.className = "product";
 
-  const img = document.createElement("img");
-  img.alt = product.name || "Product";
+  const card = document.createElement("article");
+  card.className = "product";
 
   if(product.image_url){
+   const img = document.createElement("img");
    img.src = product.image_url;
-  }else{
-   img.style.display = "none";
+   img.alt = product.name || "Product";
+   img.loading = "lazy";
+   img.onerror = () => img.style.display = "none";
+   card.appendChild(img);
   }
-
-  img.onerror = () => img.style.display = "none";
 
   const info = document.createElement("div");
   info.className = "product-info";
 
-  const name = document.createElement("strong");
-  name.textContent = product.name;
+  const name = document.createElement("h3");
+  name.textContent = product.name || "24K PRO";
 
   const price = document.createElement("p");
+  price.className = "price";
   price.textContent =
-   "$" + Number(product.price).toFixed(2);
+   "$" + Number(product.price || 0).toFixed(2);
 
   info.append(name,price);
+  card.appendChild(info);
 
-  const actions = document.createElement("div");
-  actions.className = "actions";
-
-  const edit = document.createElement("button");
-  edit.textContent = "Edit";
-  edit.onclick = () => editProduct(product);
-
-  const remove = document.createElement("button");
-  remove.textContent = "Delete";
-  remove.className = "danger";
-  remove.onclick = () => deleteProduct(product.id);
-
-  actions.append(edit,remove);
-  item.append(img,info,actions);
-
-  container.append(item);
+  container.appendChild(card);
  });
 }
 
-async function saveProduct(){
- const name =
- document.getElementById("productName").value.trim();
-
- const price =
- Number(document.getElementById("productPrice").value);
-
- const image_url =
- document.getElementById("productImage").value.trim();
-
- const message =
- document.getElementById("message");
-
- if(!name || !Number.isFinite(price) || price < 0){
-  message.textContent = "Enter a valid name and price.";
-  return;
- }
-
- if(image_url){
-  try{
-   const url = new URL(image_url);
-   if(url.protocol !== "https:" && url.protocol !== "http:"){
-    throw new Error();
-   }
-  }catch{
-   message.textContent = "Enter a valid image URL.";
-   return;
-  }
- }
-
- const product = {
-  name,
-  price,
-  image_url: image_url || null
- };
-
- let result;
-
- if(editingId !== null){
-  result = await db
-   .from("products")
-   .update(product)
-   .eq("id",editingId);
- }else{
-  result = await db
-   .from("products")
-   .insert([product]);
- }
-
- if(result.error){
-  message.textContent = result.error.message;
-  return;
- }
-
- message.textContent = "Product saved!";
- resetForm();
- loadProducts();
-}
-
-function editProduct(product){
- editingId = product.id;
-
- document.getElementById("productName").value =
- product.name;
-
- document.getElementById("productPrice").value =
- product.price;
-
- document.getElementById("productImage").value =
- product.image_url || "";
-
- document.getElementById("formTitle").textContent =
- "Edit Product";
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-async function deleteProduct(id){
- if(!confirm("Are you sure you want to delete this product?")){
-  return;
- }
-
- const {error} = await db
-  .from("products")
-  .delete()
-  .eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- loadProducts();
-}
-
-function resetForm(){
- editingId = null;
-
- document.getElementById("productName").value = "";
- document.getElementById("productPrice").value = "";
- document.getElementById("productImage").value = "";
-
- document.getElementById("formTitle").textContent =
- "Add New Product";
-
- document.getElementById("message").textContent = "";
-}
-
-db.auth.onAuthStateChange((event,session)=>{
- showDashboard(!!session);
-});
-
-checkLogin();
+loadProducts();
 </script>
 
 </body>
