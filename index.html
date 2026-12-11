@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,12 +66,6 @@ header p{
  border-radius:8px;
  padding:12px;
  text-align:center;
- transition:.2s;
-}
-
-.product:hover{
- border-color:#d4b15c;
- transform:translateY(-3px);
 }
 
 .product img{
@@ -90,7 +85,13 @@ header p{
 .price{
  margin-bottom:10px;
  font-weight:bold;
- color:white;
+}
+
+.message{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+ grid-column:1/-1;
 }
 
 .contact{
@@ -124,11 +125,65 @@ footer{
  font-size:12px;
 }
 
-.message{
- text-align:center;
- padding:25px;
- color:#aaa;
+.admin{
+ max-width:500px;
+ margin:25px auto;
+ padding:18px;
+ background:#111;
+ border:1px solid #b99a50;
+ border-radius:8px;
 }
+
+.admin h2{
+ color:#d4b15c;
+ margin-bottom:15px;
+ text-align:center;
+}
+
+.admin input{
+ display:block;
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ background:#050505;
+ border:1px solid #555;
+ color:white;
+ border-radius:5px;
+}
+
+.admin button,.product button{
+ padding:11px;
+ margin:5px 2px;
+ background:#d4b15c;
+ color:#050505;
+ border:0;
+ border-radius:5px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.admin button{
+ width:100%;
+}
+
+.product input{
+ width:100%;
+ padding:9px;
+ margin:5px 0;
+ background:#050505;
+ color:white;
+ border:1px solid #555;
+ border-radius:4px;
+}
+
+.admin-status{
+ color:#aaa;
+ text-align:center;
+ font-size:13px;
+ margin:10px;
+}
+
+.hidden{display:none!important}
 </style>
 </head>
 
@@ -150,15 +205,29 @@ footer{
 <p class="message">Loading products...</p>
 </main>
 
+<section class="admin">
+<h2>OWNER ACCESS</h2>
+
+<div id="loginArea">
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Admin password">
+<button id="loginBtn">LOGIN</button>
+</div>
+
+<div id="manageArea" class="hidden">
+<p class="admin-status">Admin access active</p>
+<button id="addBtn">+ ADD PRODUCT</button>
+<button id="logoutBtn">LOG OUT</button>
+</div>
+
+<p class="admin-status" id="status"></p>
+</section>
+
 <section class="contact">
 <h2>LET'S TALK ABOUT THE PRICE</h2>
 <p>Interested in something? Contact us on Instagram.</p>
-
 <a href="https://www.instagram.com/"
-target="_blank"
-rel="noopener">
-Instagram
-</a>
+target="_blank" rel="noopener">Instagram</a>
 </section>
 
 <footer>© 2026 24K_PRO SHOP</footer>
@@ -170,6 +239,9 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn";
 
+const TABLE = "24k_pro";
+const BUCKET = "product-images";
+
 const db = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
@@ -177,8 +249,52 @@ const db = window.supabase.createClient(
 
 const container = document.getElementById("products");
 const search = document.getElementById("search");
+const loginArea = document.getElementById("loginArea");
+const manageArea = document.getElementById("manageArea");
+const statusBox = document.getElementById("status");
 
 let products = [];
+let isAdmin = false;
+
+function status(message){
+ statusBox.textContent = message;
+}
+
+function makeButton(text,callback){
+ const button = document.createElement("button");
+ button.textContent = text;
+ button.addEventListener("click",callback);
+ return button;
+}
+
+async function loadProducts(){
+ container.replaceChildren();
+
+ const {data,error} = await db
+  .from(TABLE)
+  .select("id,name,price,image_url")
+  .order("id",{ascending:true});
+
+ if(error){
+  console.error(error);
+  container.textContent =
+   "Products could not load. Check your table and permissions.";
+  return;
+ }
+
+ products = data || [];
+ filterProducts();
+}
+
+function filterProducts(){
+ const term = search.value.trim().toLowerCase();
+
+ const filtered = products.filter(p=>
+  (p.name || "").toLowerCase().includes(term)
+ );
+
+ showProducts(filtered);
+}
 
 function showProducts(items){
  container.replaceChildren();
@@ -197,15 +313,8 @@ function showProducts(items){
 
   const img = document.createElement("img");
   img.alt = product.name || "Product";
-
   img.src = product.image_url ||
    "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
-
-  img.onerror = ()=>{
-   img.onerror = null;
-   img.src =
-    "https://placehold.co/400x400/111111/d4b15c?text=24K+PRO";
-  };
 
   const name = document.createElement("h3");
   name.textContent = product.name || "Product";
@@ -214,7 +323,6 @@ function showProducts(items){
   price.className = "price";
 
   const amount = Number(product.price);
-
   price.textContent =
    product.price !== null &&
    product.price !== "" &&
@@ -223,59 +331,203 @@ function showProducts(items){
    : "Contact for price";
 
   card.append(img,name,price);
+
+  if(isAdmin){
+   const nameInput = document.createElement("input");
+   nameInput.value = product.name || "";
+   nameInput.placeholder = "Product name";
+
+   const priceInput = document.createElement("input");
+   priceInput.type = "number";
+   priceInput.step = "0.01";
+   priceInput.min = "0";
+   priceInput.value = product.price ?? "";
+   priceInput.placeholder = "Product price";
+
+   const fileInput = document.createElement("input");
+   fileInput.type = "file";
+   fileInput.accept = "image/*";
+
+   const saveBtn = makeButton("SAVE CHANGES",async()=>{
+    saveBtn.disabled = true;
+    status("Saving product...");
+
+    try{
+     let imageUrl = product.image_url;
+
+     if(fileInput.files.length){
+      const file = fileInput.files[0];
+
+      if(!file.type.startsWith("image/")){
+       throw new Error("Choose an image file.");
+      }
+
+      if(file.size > 5 * 1024 * 1024){
+       throw new Error("Image must be under 5 MB.");
+      }
+
+      const extension =
+       file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"");
+
+      const path =
+       crypto.randomUUID() + "." + extension;
+
+      const {error:uploadError} = await db.storage
+       .from(BUCKET)
+       .upload(path,file,{
+        contentType:file.type,
+        upsert:false
+       });
+
+      if(uploadError) throw uploadError;
+
+      const {data:urlData} = db.storage
+       .from(BUCKET)
+       .getPublicUrl(path);
+
+      imageUrl = urlData.publicUrl;
+     }
+
+     const priceValue =
+      priceInput.value.trim() === ""
+       ? null
+       : Number(priceInput.value);
+
+     if(priceValue !== null &&
+        (!Number.isFinite(priceValue) || priceValue < 0)){
+      throw new Error("Enter a valid price.");
+     }
+
+     const {error} = await db
+      .from(TABLE)
+      .update({
+       name:nameInput.value.trim(),
+       price:priceValue,
+       image_url:imageUrl
+      })
+      .eq("id",product.id);
+
+     if(error) throw error;
+
+     status("Product updated successfully.");
+     await loadProducts();
+
+    }catch(error){
+     console.error(error);
+     status("Update failed: " + error.message);
+    }finally{
+     saveBtn.disabled = false;
+    }
+   });
+
+   const deleteBtn = makeButton("DELETE",async()=>{
+    if(!confirm("Delete this product?")) return;
+
+    const {error} = await db
+     .from(TABLE)
+     .delete()
+     .eq("id",product.id);
+
+    if(error){
+     status("Delete failed: " + error.message);
+     return;
+    }
+
+    status("Product deleted.");
+    await loadProducts();
+   });
+
+   card.append(
+    nameInput,
+    priceInput,
+    fileInput,
+    saveBtn,
+    deleteBtn
+   );
+  }
+
   container.append(card);
  });
 }
 
-async function loadProducts(){
- container.innerHTML =
-  '<p class="message">Loading products...</p>';
-
+async function addProduct(){
  const {data,error} = await db
-  .from("products")
-  .select("id,name,price,image_url")
-  .order("id",{ascending:true});
+  .from(TABLE)
+  .insert({
+   name:"New Product",
+   price:null,
+   image_url:null
+  })
+  .select()
+  .single();
 
  if(error){
-  console.error(error);
-
-  container.innerHTML =
-   '<p class="message">Products could not load. Check your Supabase table permissions.</p>';
-
+  status("Could not add product: " + error.message);
   return;
  }
 
- products = data || [];
- filterProducts();
+ status("Product added. Edit it below.");
+ await loadProducts();
 }
 
-function filterProducts(){
- const term = search.value.trim().toLowerCase();
+async function login(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
- const filtered = products.filter(product=>
-  (product.name || "").toLowerCase().includes(term)
- );
+ if(!email || !password){
+  status("Enter your email and password.");
+  return;
+ }
 
- showProducts(filtered);
+ status("Logging in...");
+
+ const {error} = await db.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  status("Login failed: " + error.message);
+  return;
+ }
+
+ await checkSession();
+ status("Logged in successfully.");
 }
+
+async function logout(){
+ await db.auth.signOut();
+ await checkSession();
+ status("Logged out.");
+}
+
+async function checkSession(){
+ const {data} = await db.auth.getSession();
+
+ isAdmin = !!data.session;
+
+ loginArea.classList.toggle("hidden",isAdmin);
+ manageArea.classList.toggle("hidden",!isAdmin);
+
+ await loadProducts();
+}
+
+document.getElementById("loginBtn")
+ .addEventListener("click",login);
+
+document.getElementById("logoutBtn")
+ .addEventListener("click",logout);
+
+document.getElementById("addBtn")
+ .addEventListener("click",addProduct);
 
 search.addEventListener("input",filterProducts);
 
-db.channel("shop-products")
- .on(
-  "postgres_changes",
-  {
-   event:"*",
-   schema:"public",
-   table:"products"
-  },
-  ()=>{
-   loadProducts();
-  }
- )
- .subscribe();
+db.auth.onAuthStateChange(()=>{
+ setTimeout(checkSession,0);
+});
 
-loadProducts();
+checkSession();
 </script>
 
 </body>
