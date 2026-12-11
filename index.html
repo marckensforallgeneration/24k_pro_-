@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝟐𝟒𝐤_𝐩𝐫𝐨</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: white;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: gold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: gold;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            color: gold;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: gold;
+            color: black;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            color: gold;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #bbb;
+            max-width: 550px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .projects {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .project {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 15px;
+            padding: 30px;
+            width: 260px;
+        }
+
+        .project h3 {
+            color: gold;
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            color: #aaa;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            border-top: 1px solid #222;
+        }
+
+        @media(max-width: 600px) {
+            .hero h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>𝟐𝟒𝐤_𝐩𝐫𝐨</h1>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero" id="home">
+        <h2>WELCOME TO <span>𝟐𝟒𝐤_𝐩𝐫𝐨</span></h2>
+        <p>Creativity. Passion. Excellence.</p>
+        <a href="#about" class="btn">Explore More</a>
+    </div>
+
+    <section class="about" id="about">
+        <h2>ABOUT ME</h2>
+        <p>
+            Welcome to my personal portfolio.
+            This is where I share my creativity,
+            projects and ideas. Stay tuned for more.
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>MY PROJECTS</h2>
+
+        <div class="projects">
+            <div class="project">
+                <h3>Project 01</h3>
+                <p>My first creative project.</p>
+            </div>
+
+            <div class="project">
+                <h3>Project 02</h3>
+                <p>More projects coming soon.</p>
+            </div>
+
+            <div class="project">
+                <h3>Project 03</h3>
+                <p>Building something different.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>CONTACT</h2>
+        <p>Thanks for visiting 𝟐𝟒𝐤_𝐩𝐫𝐨.</p>
+    </section>
+
+    <footer>
+        © 2026 𝟐𝟒𝐤_𝐩𝐫𝐨. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
