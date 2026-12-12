@@ -1,214 +1,239 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24K PRO SHOP</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24K_PRO SHOP X FA7ART PRO</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+    body {
+      margin: 0;
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
 
-body{
- background:#050505;
- color:white;
- font-family:Arial,sans-serif;
-}
+    header {
+      padding: 38px 16px;
+      text-align: center;
+      border-bottom: 1px solid #d3ad4f;
+    }
 
-header{
- padding:22px;
- background:#080808;
- border-bottom:1px solid #292929;
- text-align:center;
-}
+    h1 {
+      margin: 0;
+      color: #d3ad4f;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 6vw, 48px);
+      letter-spacing: 2px;
+    }
 
-header h1{
- font-size:28px;
- letter-spacing:3px;
-}
+    main {
+      width: min(1000px, 94%);
+      margin: 28px auto;
+    }
 
-header p{
- color:#aaa;
- margin-top:7px;
- font-size:12px;
- letter-spacing:2px;
-}
+    #search {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 18px;
+      color: white;
+      background: #111;
+      border: 1px solid #d3ad4f;
+      border-radius: 6px;
+      font-size: 16px;
+    }
 
-main{
- max-width:1100px;
- margin:30px auto;
- padding:15px;
-}
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
 
-.intro{
- text-align:center;
- margin:35px 0;
-}
+    button, .buy-button {
+      display: inline-block;
+      padding: 11px 16px;
+      color: #050505;
+      background: #d3ad4f;
+      border: 0;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
 
-.intro h2{
- font-size:27px;
- margin-bottom:10px;
-}
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-.intro p{color:#999}
+    .product {
+      padding: 12px;
+      background: #111;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      text-align: center;
+    }
 
-#products{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
- gap:18px;
-}
+    .product img, .placeholder {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
 
-.product{
- background:#101010;
- border:1px solid #292929;
- border-radius:12px;
- overflow:hidden;
-}
+    .placeholder {
+      display: grid;
+      place-items: center;
+      color: #d3ad4f;
+      font-weight: bold;
+    }
 
-.product img{
- width:100%;
- aspect-ratio:1/1;
- object-fit:cover;
- background:#191919;
- display:block;
-}
+    .product h2 {
+      margin: 12px 0 6px;
+      color: #d3ad4f;
+      font-size: 17px;
+    }
 
-.product-info{
- padding:15px;
-}
+    .price { font-weight: bold; }
 
-.product-info h3{
- font-size:17px;
- margin-bottom:9px;
-}
-
-.price{
- font-size:18px;
- font-weight:bold;
-}
-
-.status{
- color:#999;
- text-align:center;
- padding:25px;
- grid-column:1/-1;
-}
-
-footer{
- border-top:1px solid #292929;
- padding:25px;
- text-align:center;
- color:#777;
- margin-top:50px;
- font-size:13px;
-}
-
-@media(max-width:450px){
- #products{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
-}
-</style>
+    @media (min-width: 700px) {
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <h1>24K_PRO SHOP X FA7ART PRO</h1>
+  </header>
 
-<header>
-<h1>👑 24K PRO</h1>
-<p>OFFICIAL SHOP</p>
-</header>
+  <main>
+    <input id="search" type="search" placeholder="Search products...">
 
-<main>
+    <div class="controls">
+      <button id="ownerButton" type="button">Owner login</button>
+    </div>
 
-<section class="intro">
-<h2>WELCOME TO 24K PRO</h2>
-<p>Discover our latest products.</p>
-</section>
+    <section class="products" id="products"></section>
+  </main>
 
-<section id="products">
-<div class="status">Loading products...</div>
-</section>
+  <script>
+    // Demo only. Do not use a PIN in website code for real security.
+    const OWNER_PIN = "2468";
 
-</main>
+    const defaultProducts = [
+      { name: "Product 1", price: "0", image: "", buyLink: "" },
+      { name: "Product 2", price: "0", image: "", buyLink: "" },
+      { name: "Product 3", price: "0", image: "", buyLink: "" },
+      { name: "Product 4", price: "0", image: "", buyLink: "" },
+      { name: "Product 5", price: "0", image: "", buyLink: "" },
+      { name: "Product 6", price: "0", image: "", buyLink: "" }
+    ];
 
-<footer>
-© 2026 24K PRO. All rights reserved.
-</footer>
+    let products;
 
-<script>
-const SUPABASE_URL =
-"https://ncitweqrtjtczpleufaj.supabase.co";
+    try {
+      products = JSON.parse(localStorage.getItem("shopProducts")) || defaultProducts;
+    } catch {
+      products = defaultProducts;
+    }
 
-const SUPABASE_KEY =
-"Oebl5HnbFxGJhwUCCcxYCQ";
+    const grid = document.getElementById("products");
+    const search = document.getElementById("search");
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+    function showProducts(filter = "") {
+      grid.replaceChildren();
 
-async function loadProducts(){
+      products
+        .filter(product =>
+          product.name.toLowerCase().includes(filter.toLowerCase())
+        )
+        .forEach(product => {
+          const card = document.createElement("article");
+          card.className = "product";
 
- const container = document.getElementById("products");
+          if (product.image) {
+            const image = document.createElement("img");
+            image.src = product.image;
+            image.alt = product.name;
+            card.appendChild(image);
+          } else {
+            const placeholder = document.createElement("div");
+            placeholder.className = "placeholder";
+            placeholder.textContent = "Product photo";
+            card.appendChild(placeholder);
+          }
 
- const {data,error} = await db
-  .from("products")
-  .select("id,name,price,image_url")
-  .order("id",{ascending:false});
+          const name = document.createElement("h2");
+          name.textContent = product.name;
 
- if(error){
-  container.innerHTML =
-   '<div class="status">Unable to load products.</div>';
-  console.error(error);
-  return;
- }
+          const price = document.createElement("p");
+          price.className = "price";
+          price.textContent = "$" + product.price;
 
- container.replaceChildren();
+          card.append(name, price);
 
- if(!data || data.length === 0){
-  container.innerHTML =
-   '<div class="status">No products available yet.</div>';
-  return;
- }
+          if (product.buyLink) {
+            const buy = document.createElement("a");
+            buy.className = "buy-button";
+            buy.href = product.buyLink;
+            buy.target = "_blank";
+            buy.rel = "noopener";
+            buy.textContent = "Buy";
+            card.appendChild(buy);
+          }
 
- data.forEach(product => {
+          grid.appendChild(card);
+        });
+    }
 
-  const card = document.createElement("article");
-  card.className = "product";
+    document.getElementById("ownerButton").addEventListener("click", () => {
+      const pin = prompt("Enter owner PIN:");
+      if (pin !== OWNER_PIN) {
+        alert("Incorrect PIN.");
+        return;
+      }
 
-  if(product.image_url){
-   const img = document.createElement("img");
-   img.src = product.image_url;
-   img.alt = product.name || "Product";
-   img.loading = "lazy";
-   img.onerror = () => img.style.display = "none";
-   card.appendChild(img);
-  }
+      products.forEach((product, index) => {
+        if (!confirm("Edit " + product.name + "?")) return;
 
-  const info = document.createElement("div");
-  info.className = "product-info";
+        const name = prompt("Product name:", product.name);
+        if (name !== null && name.trim()) product.name = name.trim();
 
-  const name = document.createElement("h3");
-  name.textContent = product.name || "24K PRO";
+        const price = prompt("Price:", product.price);
+        if (price !== null && price.trim()) {
+          product.price = price.trim().replace(/^\$/, "");
+        }
 
-  const price = document.createElement("p");
-  price.className = "price";
-  price.textContent =
-   "$" + Number(product.price || 0).toFixed(2);
+        const image = prompt("Photo URL:", product.image);
+        if (image !== null) product.image = image.trim();
 
-  info.append(name,price);
-  card.appendChild(info);
+        const buyLink = prompt("Buy link:", product.buyLink);
+        if (buyLink !== null) product.buyLink = buyLink.trim();
+      });
 
-  container.appendChild(card);
- });
-}
+      if (confirm("Add another product?")) {
+        const name = prompt("New product name:");
+        if (name && name.trim()) {
+          products.push({
+            name: name.trim(),
+            price: prompt("Price:", "0") || "0",
+            image: prompt("Photo URL:", "") || "",
+            buyLink: prompt("Buy link:", "") || ""
+          });
+        }
+      }
 
-loadProducts();
-</script>
+      localStorage.setItem("shopProducts", JSON.stringify(products));
+      showProducts(search.value);
+    });
 
+    search.addEventListener("input", () => showProducts(search.value));
+    showProducts();
+  </script>
 </body>
 </html>
