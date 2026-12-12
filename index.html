@@ -1,19 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</title>
+<title>24K PRO SHOP X FA7ART PRO</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * { box-sizing: border-box; }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
 body {
     margin: 0;
+    padding-bottom: 100px;
     background: #050505;
     color: white;
     font-family: Arial, sans-serif;
@@ -52,20 +57,7 @@ header p {
     font-size: 16px;
 }
 
-.cart-button {
-    display: block;
-    margin: 10px auto 25px;
-    padding: 15px 30px;
-    background: #d6b65e;
-    color: black;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.cart-panel {
+.cart-panel, .account-panel {
     display: none;
     background: #111;
     border: 1px solid #c5a653;
@@ -74,7 +66,7 @@ header p {
     margin: 15px 4%;
 }
 
-.cart-panel h2 {
+.cart-panel h2, .account-panel h2 {
     color: #d6b65e;
 }
 
@@ -166,9 +158,79 @@ footer {
     font-size: 12px;
 }
 
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(15,15,15,.97);
+    border: 1px solid #292929;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -5px 20px rgba(0,0,0,.6);
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 2px;
+}
+
+.nav-button svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-button.active {
+    color: #ff1525;
+}
+
+.nav-button:active {
+    transform: scale(.94);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -1px;
+    right: 22%;
+    background: #ed101e;
+    color: white;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
 @media(max-width:350px) {
     .product-image, .no-image {
         height: 150px;
+    }
+
+    header h1 {
+        font-size: 23px;
     }
 }
 </style>
@@ -176,7 +238,7 @@ footer {
 
 <body>
 
-<header>
+<header id="home">
 <h1>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</h1>
 <p>QUALITY • STYLE • EXCELLENCE</p>
 </header>
@@ -185,16 +247,22 @@ footer {
 <input id="search" type="text" placeholder="Search products...">
 </div>
 
-<button class="cart-button" id="cartToggle">
-🛒 MY CART (0)
-</button>
-
 <div class="cart-panel" id="cartPanel">
 <h2>MY SHOPPING CART</h2>
 <div id="cartItems">Your cart is empty.</div>
 <p class="cart-total" id="cartTotal">Total: $0</p>
 <button id="clearCart">Clear Cart</button>
 </div>
+
+<div class="account-panel" id="accountPanel">
+<h2>MY ACCOUNT</h2>
+<p>Welcome to 24K PRO SHOP X FA7ART PRO.</p>
+<p>Account features coming soon.</p>
+</div>
+
+<h2 id="productsTitle" style="text-align:center;color:#d6b65e;">
+OUR PRODUCTS
+</h2>
 
 <div class="product-grid" id="shop"></div>
 
@@ -204,7 +272,51 @@ footer {
 𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎 © 2026
 </footer>
 
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+<button class="nav-button active" id="homeBtn">
+<svg viewBox="0 0 24 24">
+<path d="M3 10.5 12 3l9 7.5"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
+<span>Home</span>
+</button>
+
+<button class="nav-button" id="productsBtn">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</svg>
+<span>Products</span>
+</button>
+
+<button class="nav-button" id="cartBtn">
+<svg viewBox="0 0 24 24">
+<path d="M2 3h2l3 13h12l3-9H6"/>
+<circle cx="9" cy="20" r="1.5"/>
+<circle cx="18" cy="20" r="1.5"/>
+</svg>
+<span>Cart</span>
+<span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<button class="nav-button" id="accountBtn">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21c0-5 3-8 8-8s8 3 8 8"/>
+</svg>
+<span>Account</span>
+</button>
+
+</nav>
+
 <script>
+
 const client = window.supabase.createClient(
 'https://ncitweqrtjtczpleufaj.supabase.co',
 'sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn'
@@ -329,7 +441,6 @@ function updateCart() {
 
     const cartItems = document.getElementById('cartItems');
     const cartTotal = document.getElementById('cartTotal');
-    const cartToggle = document.getElementById('cartToggle');
 
     cartItems.innerHTML = '';
 
@@ -393,18 +504,9 @@ function updateCart() {
     }
 
     cartTotal.textContent = 'Total: $' + total.toFixed(2);
-    cartToggle.textContent = '🛒 MY CART (' + count + ')';
+
+    document.getElementById('cartBadge').textContent = count;
 }
-
-document.getElementById('cartToggle')
-.addEventListener('click', () => {
-
-    const panel = document.getElementById('cartPanel');
-
-    panel.style.display =
-        panel.style.display === 'block' ? 'none' : 'block';
-
-});
 
 document.getElementById('clearCart')
 .addEventListener('click', () => {
@@ -413,6 +515,83 @@ document.getElementById('clearCart')
     updateCart();
 
 });
+
+/* NAVIGATION */
+
+const navButtons = document.querySelectorAll('.nav-button');
+
+function setActive(button) {
+    navButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+}
+
+function closePanels() {
+    document.getElementById('cartPanel').style.display = 'none';
+    document.getElementById('accountPanel').style.display = 'none';
+}
+
+document.getElementById('homeBtn').addEventListener('click', function() {
+
+    closePanels();
+    setActive(this);
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+});
+
+document.getElementById('productsBtn').addEventListener('click', function() {
+
+    closePanels();
+    setActive(this);
+
+    document.getElementById('productsTitle').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+});
+
+document.getElementById('cartBtn').addEventListener('click', function() {
+
+    const panel = document.getElementById('cartPanel');
+    const opening = panel.style.display !== 'block';
+
+    closePanels();
+    setActive(this);
+
+    if(opening) {
+        panel.style.display = 'block';
+
+        panel.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }
+
+});
+
+document.getElementById('accountBtn').addEventListener('click', function() {
+
+    const panel = document.getElementById('accountPanel');
+    const opening = panel.style.display !== 'block';
+
+    closePanels();
+    setActive(this);
+
+    if(opening) {
+        panel.style.display = 'block';
+
+        panel.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }
+
+});
+
+/* SEARCH */
 
 document.getElementById('search')
 .addEventListener('input', function() {
@@ -430,6 +609,7 @@ document.getElementById('search')
 });
 
 loadShop();
+
 </script>
 
 </body>
