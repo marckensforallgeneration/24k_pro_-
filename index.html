@@ -21,32 +21,30 @@ body {
 
 header {
     text-align: center;
-    padding: 48px 10px;
+    padding: 40px 10px;
     border-bottom: 1px solid #b99b48;
 }
 
 header h1 {
     color: #d6b65e;
     font-family: Georgia, serif;
-    font-size: 38px;
-    letter-spacing: 4px;
-    margin: 0;
+    font-size: 30px;
+    letter-spacing: 3px;
 }
 
 header p {
     color: #aaa;
-    font-size: 13px;
-    letter-spacing: 5px;
-    margin-top: 20px;
+    letter-spacing: 4px;
+    font-size: 12px;
 }
 
 .search-container {
-    padding: 34px 7%;
+    padding: 25px 7%;
 }
 
 #search {
     width: 100%;
-    padding: 18px;
+    padding: 17px;
     background: #111;
     border: 1px solid #c5a653;
     border-radius: 7px;
@@ -54,11 +52,54 @@ header p {
     font-size: 16px;
 }
 
+.cart-button {
+    display: block;
+    margin: 10px auto 25px;
+    padding: 15px 30px;
+    background: #d6b65e;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cart-panel {
+    display: none;
+    background: #111;
+    border: 1px solid #c5a653;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 4%;
+}
+
+.cart-panel h2 {
+    color: #d6b65e;
+}
+
+.cart-item {
+    border-bottom: 1px solid #333;
+    padding: 12px 0;
+}
+
+.cart-item button {
+    padding: 7px 12px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.cart-total {
+    color: #d6b65e;
+    font-size: 22px;
+    font-weight: bold;
+}
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    padding: 25px 4%;
+    gap: 20px;
+    padding: 20px 4%;
 }
 
 .card {
@@ -67,13 +108,12 @@ header p {
     border-radius: 12px;
     overflow: hidden;
     text-align: center;
-    min-width: 0;
-    padding-bottom: 25px;
+    padding-bottom: 20px;
 }
 
 .product-image, .no-image {
     width: 100%;
-    height: 220px;
+    height: 200px;
     object-fit: contain;
     background: #111;
     display: block;
@@ -81,44 +121,55 @@ header p {
 
 .no-image {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     color: #d6b65e;
-    font-size: 23px;
     font-weight: bold;
 }
 
 .card h3 {
     color: #d6b65e;
-    font-size: 22px;
-    margin: 22px 5px 12px;
+    font-size: 19px;
+    margin: 20px 5px 10px;
 }
 
 .price {
-    color: white;
     font-size: 21px;
     font-weight: bold;
+}
+
+.add-button {
+    background: #d6b65e;
+    color: black;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:active {
+    transform: scale(.96);
 }
 
 #message {
     text-align: center;
     color: #aaa;
-    padding: 25px;
+    padding: 20px;
 }
 
 footer {
     text-align: center;
     padding: 30px;
-    border-top: 1px solid #333;
     color: #888;
+    border-top: 1px solid #333;
     font-size: 12px;
 }
 
-@media (max-width: 350px) {
-    .product-grid { gap: 12px; }
-    .product-image, .no-image { height: 160px; }
-    header h1 { font-size: 27px; }
-    .card h3 { font-size: 17px; }
+@media(max-width:350px) {
+    .product-image, .no-image {
+        height: 150px;
+    }
 }
 </style>
 </head>
@@ -131,7 +182,18 @@ footer {
 </header>
 
 <div class="search-container">
-<input type="text" id="search" placeholder="Search products...">
+<input id="search" type="text" placeholder="Search products...">
+</div>
+
+<button class="cart-button" id="cartToggle">
+🛒 MY CART (0)
+</button>
+
+<div class="cart-panel" id="cartPanel">
+<h2>MY SHOPPING CART</h2>
+<div id="cartItems">Your cart is empty.</div>
+<p class="cart-total" id="cartTotal">Total: $0</p>
+<button id="clearCart">Clear Cart</button>
 </div>
 
 <div class="product-grid" id="shop"></div>
@@ -144,11 +206,12 @@ footer {
 
 <script>
 const client = window.supabase.createClient(
-    'https://ncitweqrtjtczpleufaj.supabase.co',
-    'sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn'
+'https://ncitweqrtjtczpleufaj.supabase.co',
+'sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn'
 );
 
 let products = [];
+let cart = [];
 
 async function loadShop() {
 
@@ -166,14 +229,18 @@ async function loadShop() {
 
         displayProducts(products);
 
-    } catch (error) {
+    } catch(error) {
 
-        console.error('Supabase error:', error);
+        console.error(error);
 
         message.textContent =
-            'Could not load products. Check Supabase permissions and table settings.';
+        'Could not load products. Check Supabase settings.';
 
     }
+}
+
+function getPrice(product) {
+    return Number(product['Goat Wallpaper'] ?? 0);
 }
 
 function displayProducts(items) {
@@ -183,34 +250,25 @@ function displayProducts(items) {
 
     shop.innerHTML = '';
 
-    message.textContent = items.length
-        ? ''
-        : 'No products found.';
+    message.textContent = items.length ? '' : 'No products found.';
 
     items.forEach(product => {
 
         const card = document.createElement('div');
         card.className = 'card';
 
-        const imageUrl = product.image_url;
-
-        if (imageUrl) {
+        if(product.image_url) {
 
             const img = document.createElement('img');
-
             img.className = 'product-image';
-            img.src = imageUrl;
+            img.src = product.image_url;
             img.alt = product['Product name'] || 'Product';
 
             img.onerror = () => {
-
                 const fallback = document.createElement('div');
-
                 fallback.className = 'no-image';
                 fallback.textContent = 'Your Product';
-
                 img.replaceWith(fallback);
-
             };
 
             card.appendChild(img);
@@ -218,46 +276,153 @@ function displayProducts(items) {
         } else {
 
             const placeholder = document.createElement('div');
-
             placeholder.className = 'no-image';
             placeholder.textContent = 'Your Product';
 
             card.appendChild(placeholder);
-
         }
 
         const name = document.createElement('h3');
-
-        name.textContent =
-            product['Product name'] || 'Product';
+        name.textContent = product['Product name'] || 'Product';
 
         const price = document.createElement('p');
-
         price.className = 'price';
+        price.textContent = '$' + getPrice(product).toFixed(2);
 
-        price.textContent =
-            '$' + (product['Goat Wallpaper'] ?? 0);
+        const add = document.createElement('button');
+        add.className = 'add-button';
+        add.textContent = 'ADD TO CART';
+
+        add.addEventListener('click', () => {
+            addToCart(product);
+        });
 
         card.appendChild(name);
         card.appendChild(price);
+        card.appendChild(add);
 
         shop.appendChild(card);
+    });
+}
 
+function addToCart(product) {
+
+    const id = String(product.id);
+
+    const existing = cart.find(item =>
+        String(item.product.id) === id
+    );
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            product: product,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartToggle = document.getElementById('cartToggle');
+
+    cartItems.innerHTML = '';
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach((item, index) => {
+
+        const product = item.product;
+        const price = getPrice(product);
+
+        total += price * item.quantity;
+        count += item.quantity;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+
+        const name = document.createElement('strong');
+        name.textContent = product['Product name'];
+
+        const details = document.createElement('p');
+        details.textContent =
+            '$' + price.toFixed(2) +
+            ' × ' + item.quantity;
+
+        const minus = document.createElement('button');
+        minus.textContent = '−';
+
+        minus.addEventListener('click', () => {
+            item.quantity--;
+
+            if(item.quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        });
+
+        const plus = document.createElement('button');
+        plus.textContent = '+';
+
+        plus.addEventListener('click', () => {
+            item.quantity++;
+            updateCart();
+        });
+
+        const remove = document.createElement('button');
+        remove.textContent = 'Remove';
+
+        remove.addEventListener('click', () => {
+            cart.splice(index, 1);
+            updateCart();
+        });
+
+        div.append(name, details, minus, plus, remove);
+        cartItems.appendChild(div);
     });
 
+    if(cart.length === 0) {
+        cartItems.textContent = 'Your cart is empty.';
+    }
+
+    cartTotal.textContent = 'Total: $' + total.toFixed(2);
+    cartToggle.textContent = '🛒 MY CART (' + count + ')';
 }
+
+document.getElementById('cartToggle')
+.addEventListener('click', () => {
+
+    const panel = document.getElementById('cartPanel');
+
+    panel.style.display =
+        panel.style.display === 'block' ? 'none' : 'block';
+
+});
+
+document.getElementById('clearCart')
+.addEventListener('click', () => {
+
+    cart = [];
+    updateCart();
+
+});
 
 document.getElementById('search')
 .addEventListener('input', function() {
 
-    const searchText = this.value.toLowerCase();
+    const text = this.value.toLowerCase();
 
     const filtered = products.filter(product =>
-
         (product['Product name'] || '')
         .toLowerCase()
-        .includes(searchText)
-
+        .includes(text)
     );
 
     displayProducts(filtered);
