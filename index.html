@@ -1,53 +1,250 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f4; }
-        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .card { background: white; padding: 15px; border-radius: 8px; border: 1px solid #ddd; }
-        img { width: 100%; height: auto; border-radius: 5px; }
-        input { width: 80%; padding: 10px; margin: 10px 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 48px 10px;
+    border-bottom: 1px solid #b99b48;
+}
+
+header h1 {
+    color: #d6b65e;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+header p {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-top: 20px;
+}
+
+.search-container {
+    padding: 34px 7%;
+}
+
+#search {
+    width: 100%;
+    padding: 18px;
+    background: #111;
+    border: 1px solid #c5a653;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 25px 4%;
+}
+
+.card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    min-width: 0;
+    padding-bottom: 25px;
+}
+
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #111;
+    display: block;
+}
+
+.no-image {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d6b65e;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.card h3 {
+    color: #d6b65e;
+    font-size: 22px;
+    margin: 22px 5px 12px;
+}
+
+.price {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#message {
+    text-align: center;
+    color: #aaa;
+    padding: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #333;
+    color: #888;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+@media (max-width: 350px) {
+    .product-grid { gap: 12px; }
+
+    .product-image, .no-image {
+        height: 160px;
+    }
+
+    header h1 { font-size: 27px; }
+
+    .card h3 { font-size: 17px; }
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</h1>
-        <p>QUALITY • STYLE • EXCELLENCE</p>
-    </header>
+<header>
+    <h1>𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎</h1>
+    <p>QUALITY • STYLE • EXCELLENCE</p>
+</header>
 
-    <input type="text" placeholder="Search products...">
+<div class="search-container">
+    <input
+        type="text"
+        id="search"
+        placeholder="Search products..."
+    >
+</div>
 
-    <div class="product-grid" id="shop">Loading your logos...</div>
+<div class="product-grid" id="shop"></div>
 
-    <script>
-        const SUPABASE_URL = 'YOUR_PROJECT_URL_HERE';
-        const SUPABASE_KEY = 'YOUR_ANON_KEY_HERE';
+<div id="message">Loading products...</div>
 
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<footer>
+    𝟐𝟒𝐊_𝐏𝐑𝐎 𝐒𝐇𝐎𝐏 𝐗 𝐅𝐀𝟕𝐀𝐑𝐓 𝐏𝐑𝐎 © 2026
+</footer>
 
-        async function loadShop() {
-            const { data, error } = await supabase.from('products').select('*');
-            const shop = document.getElementById('shop');
-            
-            if (error) {
-                shop.innerHTML = "Error loading products.";
-                return;
-            }
+<script>
+const client = window.supabase.createClient(
+    'YOUR_SUPABASE_URL',
+    'YOUR_SUPABASE_ANON_KEY'
+);
 
-            shop.innerHTML = data.map(p => `
-                <div class="card">
-                    <img src="${p.image_url}" alt="${p.name}">
-                    <h3>${p.name}</h3>
-                    <p>$${p.price}</p>
-                </div>
-            `).join('');
+let products = [];
+
+async function loadShop() {
+    const shop = document.getElementById('shop');
+    const message = document.getElementById('message');
+
+    try {
+        const { data, error } = await client
+            .from('24k_pro')
+            .select('*');
+
+        if (error) throw error;
+
+        products = data || [];
+        displayProducts(products);
+
+    } catch (error) {
+        console.error(error);
+        message.textContent =
+            'Could not load products. Check your Supabase settings.';
+    }
+}
+
+function displayProducts(items) {
+    const shop = document.getElementById('shop');
+    const message = document.getElementById('message');
+
+    shop.innerHTML = '';
+
+    message.textContent = items.length
+        ? ''
+        : 'No products found.';
+
+    items.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        if (product.image_url) {
+            const img = document.createElement('img');
+            img.className = 'product-image';
+            img.src = product.image_url;
+            img.alt = product.name || 'Product';
+
+            img.onerror = () => {
+                const fallback = document.createElement('div');
+                fallback.className = 'no-image';
+                fallback.textContent = 'Your Product';
+                img.replaceWith(fallback);
+            };
+
+            card.appendChild(img);
+        } else {
+            const placeholder = document.createElement('div');
+            placeholder.className = 'no-image';
+            placeholder.textContent = 'Your Product';
+            card.appendChild(placeholder);
         }
 
-        loadShop();
-    </script>
+        const name = document.createElement('h3');
+        name.textContent = product.name || 'Product';
+
+        const price = document.createElement('p');
+        price.className = 'price';
+        price.textContent = '$' + (product.price ?? 0);
+
+        card.appendChild(name);
+        card.appendChild(price);
+
+        shop.appendChild(card);
+    });
+}
+
+document.getElementById('search').addEventListener('input', function() {
+    const searchText = this.value.toLowerCase();
+
+    const filtered = products.filter(product =>
+        (product.name || '').toLowerCase().includes(searchText)
+    );
+
+    displayProducts(filtered);
+});
+
+loadShop();
+</script>
+
 </body>
 </html>
