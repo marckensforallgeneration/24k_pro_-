@@ -54,6 +54,18 @@ button:disabled{opacity:.55;cursor:wait}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);background:#111;border-top:1px solid #b99b48;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:10}
 .nav-button{background:none;color:white;margin:0;padding:7px 2px;font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nav-button.active{color:#ffcc55}
+.nav-button.tap-flash{color:#ff2525!important}
+.account-info{margin:24px 4% 35px;padding:18px;background:#0d0d0d;border:1px solid #b99b48;border-radius:10px}
+.account-info h2{margin:0 0 14px;text-align:center;letter-spacing:1px}
+.info-card{margin:12px 0;border:1px solid #514323;border-radius:8px;background:#111;overflow:hidden}
+.info-card summary{cursor:pointer;padding:16px;color:#e4c36b;font-weight:bold;letter-spacing:1px;list-style:none}
+.info-card summary::-webkit-details-marker{display:none}
+.info-card summary:after{content:'+';float:right;font-size:19px}
+.info-card[open] summary:after{content:'-'}
+.info-content{padding:0 16px 16px;color:#ddd;font-size:14px;line-height:1.7}
+.info-content a{color:#e4c36b;text-decoration:none;overflow-wrap:anywhere}
+.contact-row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.contact-icon{width:25px;height:25px;flex:0 0 25px;stroke:#d6b65e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-icon{width:27px;height:27px;display:block}
 .nav-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-label{display:block;font-size:12px;letter-spacing:.3px}
@@ -122,6 +134,31 @@ button:disabled{opacity:.55;cursor:wait}
 </div>
 </div>
 </section>
+
+<section class="account-info" aria-label="Store information">
+<h2>INFORMATION</h2>
+<details class="info-card">
+<summary>CONTACT US</summary>
+<div class="info-content">
+<div class="contact-row"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg><a href="tel:+15104842756">510-484-2756</a></div>
+<div class="contact-row"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:marckenssavois0@gmail.com">marckenssavois0@gmail.com</a></div>
+<div class="contact-row"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><a href="https://www.instagram.com/24k_pro/" target="_blank" rel="noopener noreferrer">@24k_pro</a></div>
+<div class="contact-row"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><a href="https://www.instagram.com/fa7tylerdesign/" target="_blank" rel="noopener noreferrer">@fa7tylerdesign</a></div>
+</div>
+</details>
+<details class="info-card">
+<summary>PRIVACY POLICY</summary>
+<div class="info-content"><p>We respect your privacy. Information you provide when contacting us or using this website is used to respond to your requests and help with store services. Do not send sensitive personal information through this website.</p><p><strong>IF YOU WANT A REFUND CONTACT US.</strong></p><p>For privacy questions or requests, contact us using the details in Contact Us.</p></div>
+</details>
+<details class="info-card">
+<summary>FAQ</summary>
+<div class="info-content"><p><strong>How do I order?</strong><br>Browse the products and add items to your cart. Contact us for help placing an order.</p><p><strong>Can I pay online?</strong><br>Online checkout and payment are not available on the website yet. Contact us for ordering and payment information.</p><p><strong>How can I reach the shop?</strong><br>Call, email, or message us through either Instagram account listed above.</p><p><strong>How do I ask about a refund?</strong><br>Contact us directly so we can help with your request.</p></div>
+</details>
+<details class="info-card">
+<summary>ABOUT US</summary>
+<div class="info-content"><p>24K PRO SHOP X FA7ART PRO is a creative shop built around original designs, personal style, and standout ideas. Explore our collection and contact us with any questions. Thank you for supporting the shop.</p></div>
+</details>
+</section>
 </main>
 
 <footer class="site-footer">© 2026 <strong>24K PRO SHOP X FA7ART PRO</strong> · All rights reserved.</footer>
@@ -148,7 +185,12 @@ const DEFAULT_SECTIONS=[
 ];
 let homeSections=DEFAULT_SECTIONS.map(x=>({...x}));
 function showPage(pageId){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(pageId).classList.add("active");document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===pageId));window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>{
+ showPage(b.dataset.page);
+ if(b._tapFlashTimer)clearTimeout(b._tapFlashTimer);
+ b.classList.add("tap-flash");
+ b._tapFlashTimer=setTimeout(()=>{b.classList.remove("tap-flash");b._tapFlashTimer=null},4000);
+}));
 function safeImageUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function money(v){return Number(v||0).toFixed(2)}
 function filenameToName(name){return name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim()||"New Product"}
