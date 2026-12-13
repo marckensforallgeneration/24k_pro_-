@@ -61,9 +61,35 @@ button:disabled{opacity:.55;cursor:wait}
 #adminEditor{display:none}
 .admin-section{margin-top:22px;padding-top:12px}
 .home-edit-row{padding:13px;margin:12px 0;background:#080808}
-.home-edit-row img{width:100%;max-width:180px;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin:8px 0}
-.site-footer{text-align:center;color:#999;font-size:12px;letter-spacing:.5px;padding:28px 15px 35px;background:#090909}
+
+/* HOMEPAGE FOOTER */
+.site-footer{
+text-align:center;
+color:#888;
+font-size:10px;
+letter-spacing:.3px;
+line-height:1.8;
+padding:35px 20px 45px;
+background:#090909;
+}
+.site-footer p{
+margin:7px auto;
+max-width:650px;
+}
 .site-footer strong{color:#d6b65e}
+.footer-brand{
+font-family:Georgia,serif;
+font-size:13px;
+letter-spacing:1.5px;
+margin-bottom:15px!important;
+}
+.footer-powered{
+margin-top:20px!important;
+color:#d6b65e;
+font-size:10px;
+}
+
+.home-edit-row img{width:100%;max-width:180px;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin:8px 0}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);background:#111;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:10}
 .nav-button{background:none;color:white;margin:0;padding:7px 2px;font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nav-button.active{color:#ffcc55}
@@ -115,29 +141,20 @@ button:disabled{opacity:.55;cursor:wait}
 <h2 class="center">YOUR SHOPPING CART</h2>
 <div id="cartItems">Your cart is empty.</div>
 <div id="cartTotal" class="total">TOTAL: $0.00</div>
-
 <div class="checkout-box">
 <h3>CHECKOUT</h3>
 <p class="muted center">Ready to order? Enter your details below.</p>
-
 <form id="checkoutForm">
 <label for="customerName">YOUR NAME</label>
 <input id="customerName" required maxlength="100" placeholder="Full name">
-
 <label for="customerEmail">EMAIL ADDRESS</label>
 <input id="customerEmail" type="email" required placeholder="Your email">
-
 <label for="customerPhone">PHONE NUMBER</label>
 <input id="customerPhone" type="tel" required placeholder="Your phone number">
-
 <label for="customerAddress">DELIVERY ADDRESS</label>
 <textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
-
 <label for="paymentMethod">PAYMENT METHOD</label>
-<select id="paymentMethod" required>
-<option value="Cash App">Cash App</option>
-</select>
-
+<select id="paymentMethod" required><option value="Cash App">Cash App</option></select>
 <div class="payment-info">
 <strong>CASH APP PAYMENT</strong>
 <p>After submitting your order, follow the Cash App payment instructions below.</p>
@@ -145,13 +162,10 @@ button:disabled{opacity:.55;cursor:wait}
 <p class="muted">Replace the placeholder with your actual Cash App username in the HTML before accepting payments.</p>
 <p>Once you send payment, our team will manually confirm your order.</p>
 </div>
-
 <label for="orderNotes">ORDER NOTES (OPTIONAL)</label>
 <textarea id="orderNotes" placeholder="Anything else we should know?"></textarea>
-
 <button type="submit" class="gold" style="width:100%;padding:15px">SUBMIT MY ORDER</button>
 </form>
-
 <p id="checkoutMessage" class="center muted" aria-live="polite"></p>
 </div>
 </section>
@@ -161,25 +175,21 @@ button:disabled{opacity:.55;cursor:wait}
 <section class="panel">
 <h2 class="center">SHOP ADMIN</h2>
 <p class="muted">Sign in with the approved admin email. Supabase sends a password-free login link.</p>
-
 <div id="adminLogin">
 <label for="adminEmail">ADMIN EMAIL</label>
 <input id="adminEmail" type="email" value="lyricsforthestreet@gmail.com">
 <button id="sendLinkBtn" class="gold" type="button">SEND LOGIN LINK</button>
 <p id="authMessage"></p>
 </div>
-
 <div id="adminEditor">
 <p id="signedInAs" class="muted"></p>
 <button id="signOutBtn" class="dark" type="button">SIGN OUT</button>
-
 <div class="admin-section">
 <h3>EDIT YOUR 3 HOMEPAGE PICTURES</h3>
 <p class="muted">Change each picture, heading and description here. Save each card to update the live homepage.</p>
 <div id="homeEditor"></div>
 <p id="homeMessage" aria-live="polite"></p>
 </div>
-
 <div class="admin-section">
 <h3>UPLOAD UP TO 21 PRODUCT PHOTOS</h3>
 <p class="muted">Select up to 21 pictures at once. Product names come from filenames; new products start at $0.</p>
@@ -188,7 +198,6 @@ button:disabled{opacity:.55;cursor:wait}
 <button id="uploadPhotosBtn" class="gold" type="button">UPLOAD SELECTED PHOTOS</button>
 <p id="bulkMessage" class="muted"></p>
 </div>
-
 <div class="admin-section">
 <h3>ADD / EDIT ONE PRODUCT</h3>
 <form id="productForm">
@@ -213,7 +222,6 @@ button:disabled{opacity:.55;cursor:wait}
 
 <section class="account-info" aria-label="Store information">
 <h2>INFORMATION</h2>
-
 <details class="info-card">
 <summary>CONTACT US</summary>
 <div class="info-content">
@@ -265,7 +273,16 @@ button:disabled{opacity:.55;cursor:wait}
 </main>
 
 <footer class="site-footer">
-© 2026 <strong>24K PRO SHOP X FA7ART PRO</strong> · All rights reserved.
+<p class="footer-brand"><strong>24K PRO SHOP X FA7ART PRO</strong></p>
+<p>More Than a Shop. It's a Movement.</p>
+<p>Built Different. Made for Every Generation.</p>
+<p>We believe style is more than what you wear. It's how you represent yourself.</p>
+<p>Every detail matters. Every collection has a purpose. Every customer is part of the story.</p>
+<p>Our mission is to bring quality, creativity, and originality together in one place.</p>
+<p>Explore the collection. Discover your style. Make your own statement.</p>
+<p>Thanks for your support, your trust, and for helping us grow. We appreciate every visit, every order, and everyone who believes in what we're building.</p>
+<p>Thank you for being part of the 24K PRO SHOP X FA7ART PRO community.</p>
+<p class="footer-powered">POWERED BY 24K PRO SHOP X FA7ART PRO © 2026</p>
 </footer>
 
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -292,8 +309,6 @@ const SUPABASE_URL="https://ncitweqrtjtczpleufaj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn";
 const ADMIN_EMAIL="lyricsforthestreet@gmail.com";
 const BUCKET="product-images";
-
-/* EDIT THIS WHEN YOU HAVE YOUR CASH APP USERNAME */
 const CASH_APP_TAG="YOURCASHTAG";
 
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -307,7 +322,6 @@ const DEFAULT_SECTIONS=[
 ];
 
 let homeSections=DEFAULT_SECTIONS.map(x=>({...x}));
-
 $("cashTagDisplay").textContent="$"+CASH_APP_TAG.replace(/^\$/,"");
 
 function showPage(pageId){
@@ -401,7 +415,6 @@ const save=document.createElement("button");
 save.className="gold";
 save.type="button";
 save.textContent="SAVE PICTURE "+section.slot;
-
 save.addEventListener("click",async()=>{
 if(!currentAdmin||currentAdmin.email.toLowerCase()!==ADMIN_EMAIL)return;
 save.disabled=true;
@@ -420,7 +433,6 @@ $("homeMessage").textContent="Picture "+section.slot+" updated.";
 }catch(err){$("homeMessage").textContent="Could not save picture: "+err.message}
 finally{save.disabled=false}
 });
-
 form.append(label,title,desc,fileLabel,file,save);
 box.append(preview,form);
 host.append(box);
@@ -509,21 +521,17 @@ $("cartTotal").textContent="TOTAL: $"+money(cart.reduce((s,p)=>s+Number(p.price|
 
 $("checkoutForm").addEventListener("submit",e=>{
 e.preventDefault();
-
 if(!cart.length){
 $("checkoutMessage").textContent="Your cart is empty. Add a product first.";
 return;
 }
-
 const name=$("customerName").value.trim();
 const email=$("customerEmail").value.trim();
 const phone=$("customerPhone").value.trim();
 const address=$("customerAddress").value.trim();
 const notes=$("orderNotes").value.trim();
 const total=cart.reduce((s,p)=>s+Number(p.price||0),0);
-
 const items=cart.map((p,i)=>(i+1)+". "+p.name+" - $"+money(p.price)).join("\n");
-
 const subject="New order - 24K PRO SHOP X FA7ART PRO";
 const body=
 "NEW CUSTOMER ORDER\n\n"+
@@ -537,11 +545,8 @@ const body=
 "Cash App: $"+CASH_APP_TAG.replace(/^\$/,"")+"\n"+
 "Order notes: "+(notes||"None")+"\n\n"+
 "Payment must be manually verified by the shop.";
-
 const mailto="mailto:marckenssavois0@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-
 $("checkoutMessage").textContent="Your email app will open with your order details. Send the email to submit your order.";
-
 window.location.href=mailto;
 });
 
