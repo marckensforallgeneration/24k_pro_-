@@ -53,11 +53,22 @@ button:disabled{opacity:.55;cursor:wait}
 .payment-info strong{color:#e4c36b}
 .cash-tag{font-size:22px;color:#d6b65e;font-weight:bold;text-align:center;padding:12px}
 .muted{color:#aaa;font-size:13px;line-height:1.5}
-.site-footer{text-align:center;color:#888;font-size:10px;letter-spacing:.3px;line-height:1.8;padding:35px 20px 45px;background:#090909}
+.site-footer{text-align:center;color:#888;font-size:10px;letter-spacing:.3px;line-height:1.8;padding:35px 20px 25px;background:#090909;margin-top:30px}
 .site-footer p{margin:7px auto;max-width:650px}
 .site-footer strong{color:#d6b65e}
 .footer-brand{font-family:Georgia,serif;font-size:13px;letter-spacing:1.5px}
 .footer-powered{margin-top:20px!important;color:#d6b65e}
+.more-panel{max-width:750px;margin:25px auto;padding:22px 18px;background:#111;border:1px solid #332b17;border-radius:12px}
+.more-title{text-align:center;font-family:Georgia,serif;letter-spacing:3px;font-size:30px}
+.more-intro{text-align:center;color:#aaa;line-height:1.6}
+.contact-list{display:grid;gap:13px;margin:25px 0}
+.contact-link{display:flex;align-items:center;gap:15px;padding:16px;background:#191919;border:1px solid #333;border-radius:9px;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.contact-link:hover{border-color:#d6b65e}
+.contact-icon{width:30px;height:30px;flex-shrink:0;color:#d6b65e}
+.contact-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-copy strong{display:block;color:#d6b65e;margin-bottom:5px}
+.contact-copy span{font-size:14px;color:#ddd}
+.more-admin{text-align:center;border-top:1px solid #333;padding-top:20px;margin-top:25px}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);background:#111;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:10}
 .nav-button{background:none;color:white;margin:0;padding:7px 2px;font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .nav-button.active{color:#ffcc55}
@@ -146,8 +157,78 @@ button:disabled{opacity:.55;cursor:wait}
 </section>
 </main>
 
-<!-- ADMIN MANAGER -->
+<!-- MORE PAGE -->
+<main id="morePage" class="page">
+<section class="more-panel">
+<h2 class="more-title">MORE</h2>
+<p class="more-intro">Connect with 24K PRO SHOP X FA7ART PRO. Follow our pages, reach out, and stay connected.</p>
 
+<div class="contact-list">
+
+<a class="contact-link" href="mailto:marckenssavois0@gmail.com">
+<span class="contact-icon">
+<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+</span>
+<span class="contact-copy">
+<strong>CONTACT US</strong>
+<span>marckenssavois0@gmail.com</span>
+</span>
+</a>
+
+<a class="contact-link" href="https://www.instagram.com/24k_pro/" target="_blank" rel="noopener noreferrer">
+<span class="contact-icon">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg>
+</span>
+<span class="contact-copy">
+<strong>INSTAGRAM — 24K PRO</strong>
+<span>@24k_pro</span>
+</span>
+</a>
+
+<a class="contact-link" href="https://www.instagram.com/fa7tylerdesign/" target="_blank" rel="noopener noreferrer">
+<span class="contact-icon">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg>
+</span>
+<span class="contact-copy">
+<strong>INSTAGRAM — FA7ART</strong>
+<span>@fa7tylerdesign</span>
+</span>
+</a>
+
+<a class="contact-link" href="tel:+15104842756">
+<span class="contact-icon">
+<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+</span>
+<span class="contact-copy">
+<strong>CALL US</strong>
+<span>510-484-2756</span>
+</span>
+</a>
+
+</div>
+
+<div class="more-admin">
+<h3>SHOP MANAGEMENT</h3>
+<p class="muted">Authorized shop management only.</p>
+<button class="gold" style="width:100%;padding:14px" onclick="showPage('adminPage')">ADMIN LOGIN</button>
+</div>
+</section>
+
+<footer class="site-footer">
+<p class="footer-brand"><strong>24K PRO SHOP X FA7ART PRO</strong></p>
+<p>More Than a Shop. It's a Movement.</p>
+<p>Built Different. Made for Every Generation.</p>
+<p>We believe style is more than what you wear. It's how you represent yourself.</p>
+<p>Every detail matters. Every collection has a purpose. Every customer is part of the story.</p>
+<p>Our mission is to bring quality, creativity, and originality together in one place.</p>
+<p>Explore the collection. Discover your style. Make your own statement.</p>
+<p>Thanks for your support, your trust, and for helping us grow.</p>
+<p>Thank you for being part of the 24K PRO SHOP X FA7ART PRO community.</p>
+<p class="footer-powered">POWERED BY 24K PRO SHOP X FA7ART PRO © 2026</p>
+</footer>
+</main>
+
+<!-- ADMIN MANAGER -->
 <main id="adminPage" class="page">
 <section class="panel">
 
@@ -169,8 +250,6 @@ button:disabled{opacity:.55;cursor:wait}
 <p class="status center">ADMIN ACCESS VERIFIED</p>
 
 <button class="dark" onclick="adminRefresh()" style="width:100%">REFRESH MANAGER</button>
-
-<!-- ADD / EDIT PRODUCT -->
 
 <div class="admin-section">
 <h3>ADD / EDIT PRODUCT</h3>
@@ -199,14 +278,10 @@ button:disabled{opacity:.55;cursor:wait}
 <p id="productAdminMessage" class="status"></p>
 </div>
 
-<!-- MANAGE PRODUCTS -->
-
 <div class="admin-section">
 <h3>MANAGE PRODUCTS</h3>
 <div id="adminProductList"></div>
 </div>
-
-<!-- HOMEPAGE MANAGER -->
 
 <div class="admin-section">
 <h3>EDIT HOMEPAGE COLLECTION</h3>
@@ -225,19 +300,6 @@ button:disabled{opacity:.55;cursor:wait}
 </section>
 </main>
 
-<footer class="site-footer">
-<p class="footer-brand"><strong>24K PRO SHOP X FA7ART PRO</strong></p>
-<p>More Than a Shop. It's a Movement.</p>
-<p>Built Different. Made for Every Generation.</p>
-<p>We believe style is more than what you wear. It's how you represent yourself.</p>
-<p>Every detail matters. Every collection has a purpose. Every customer is part of the story.</p>
-<p>Our mission is to bring quality, creativity, and originality together in one place.</p>
-<p>Explore the collection. Discover your style. Make your own statement.</p>
-<p>Thanks for your support, your trust, and for helping us grow.</p>
-<p>Thank you for being part of the 24K PRO SHOP X FA7ART PRO community.</p>
-<p class="footer-powered">POWERED BY 24K PRO SHOP X FA7ART PRO © 2026</p>
-</footer>
-
 <nav class="bottom-nav" aria-label="Main navigation">
 
 <button class="nav-button active" data-page="homePage">
@@ -255,9 +317,9 @@ button:disabled{opacity:.55;cursor:wait}
 <span class="nav-label">Cart</span>
 </button>
 
-<button class="nav-button" data-page="adminPage">
-<span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-<span class="nav-label">Admin</span>
+<button class="nav-button" data-page="morePage">
+<span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>
+<span class="nav-label">More</span>
 </button>
 
 </nav>
@@ -309,6 +371,11 @@ let homeSections=DEFAULT_SECTIONS.map(x=>({...x}));
 $("cashTagDisplay").textContent="$"+CASH_APP_TAG.replace(/^\$/,"");
 
 function showPage(id){
+if(id==="adminPage"&&!isAdmin){
+$("adminLogin").hidden=false;
+$("adminManager").hidden=true;
+}
+
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $(id).classList.add("active");
 
@@ -439,7 +506,8 @@ add.textContent="ADD TO CART";
 add.onclick=()=>{
 cart.push(p);
 renderCart();
-showPage("cartPage");
+add.textContent="ADDED!";
+setTimeout(()=>{add.textContent="ADD TO CART"},1000);
 };
 
 card.append(h,d,pr,add);
