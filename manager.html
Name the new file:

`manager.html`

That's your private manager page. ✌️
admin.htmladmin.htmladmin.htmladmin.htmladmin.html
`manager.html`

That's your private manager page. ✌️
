@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,98 +7,442 @@
 <title>24K PRO SHOP X FA7ART PRO — SHOP MANAGER</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}html{min-height:100%;background:#050505}
+*{box-sizing:border-box}
+html{min-height:100%;background:#050505}
 body{margin:0;min-height:100vh;background:#050505;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 10px}header h1{margin:0;color:#d6b65e;font-family:Georgia,serif;font-size:clamp(18px,4vw,26px);letter-spacing:2px}
-.panel{margin:22px 4%;padding:18px;background:#111}h2,h3{color:#d6b65e}.center{text-align:center}
-input,textarea{width:100%;padding:12px;margin:7px 0;background:#080808;color:#fff;border:0;border-bottom:1px solid #555;border-radius:0;font:inherit}
-textarea{min-height:75px}label{display:block;color:#d6b65e;margin-top:10px;font-size:13px}
-button{cursor:pointer;border:0;border-radius:6px;padding:11px 14px;font-weight:bold;margin:4px}button:disabled{opacity:.55;cursor:wait}
-.gold{background:#d6b65e;color:#080808}.dark{background:#252525;color:#fff}.red{background:#922;color:#fff}
+header{text-align:center;padding:25px 10px}
+header h1{margin:0;color:#d6b65e;font-family:Georgia,serif;font-size:clamp(18px,4vw,26px);letter-spacing:2px}
+.panel{margin:22px 4%;padding:18px;background:#111}
+h2,h3{color:#d6b65e}
+.center{text-align:center}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#080808;color:#fff;border:0;border-bottom:1px solid #555;font:inherit}
+textarea{min-height:75px}
+label{display:block;color:#d6b65e;margin-top:10px;font-size:13px}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px 14px;font-weight:bold;margin:4px}
+button:disabled{opacity:.55;cursor:wait}
+.gold{background:#d6b65e;color:#080808}
+.dark{background:#252525;color:#fff}
+.red{background:#922;color:#fff}
 .muted{color:#aaa;font-size:13px;line-height:1.5}
-#adminMessage,#authMessage,#homeMessage,#bulkMessage{color:#d6b65e;overflow-wrap:anywhere;min-height:20px}
-#adminEditor{display:none}.admin-section{margin-top:22px;padding-top:12px}
-.admin-product,.home-edit-row{padding:13px;margin:12px 0;background:#080808}
+#adminMessage,#authMessage,#bulkMessage{color:#d6b65e;overflow-wrap:anywhere;min-height:20px}
+#adminEditor{display:none}
+.admin-product{padding:13px;margin:12px 0;background:#080808}
 .admin-actions{display:flex;flex-wrap:wrap;gap:5px}
-.home-edit-row img{width:100%;max-width:180px;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin:8px 0}
-@media(min-width:650px){.home-edit-row{display:grid;grid-template-columns:190px 1fr;gap:15px;align-items:start}.home-edit-row img{margin:0}}
 </style>
 </head>
 <body>
-<header><h1>24K PRO SHOP X FA7ART PRO</h1></header>
+
+<header>
+<h1>24K PRO SHOP X FA7ART PRO</h1>
+</header>
+
 <section class="panel">
 <h2 class="center">SHOP MANAGER</h2>
-<p class="muted">Sign in with the approved admin email. Supabase sends a password-free login link.</p>
+
+<p class="muted">
+Authorized manager login only. Sign in using your own email inbox.
+</p>
+
 <div id="adminLogin">
-<label for="adminEmail">ADMIN EMAIL</label>
-<input id="adminEmail" type="email" value="lyricsforthestreet@gmail.com">
-<button id="sendLinkBtn" class="gold" type="button">SEND LOGIN LINK</button>
+<label>MANAGER EMAIL</label>
+<input id="adminEmail" type="email"
+value="fleurissaintatsel@gmail.com">
+<button id="sendLinkBtn" class="gold" type="button">
+SEND LOGIN LINK
+</button>
 <p id="authMessage" aria-live="polite"></p>
 </div>
+
 <div id="adminEditor">
+
 <p id="signedInAs" class="muted"></p>
 <button id="signOutBtn" class="dark" type="button">SIGN OUT</button>
-<div class="admin-section">
-<h3>EDIT YOUR 3 HOMEPAGE PICTURES</h3>
-<p class="muted">Change each picture, heading and description here. Save each card to update the live homepage.</p>
-<div id="homeEditor"></div><p id="homeMessage" aria-live="polite"></p>
-</div>
+
 <div class="admin-section">
 <h3>UPLOAD UP TO 21 PRODUCT PHOTOS</h3>
-<p class="muted">Select up to 21 pictures at once. Product names come from filenames; new products start at $0.</p>
-<label for="bulkPhotos">CHOOSE UP TO 21 GALLERY PHOTOS</label>
+<p class="muted">
+Select up to 21 pictures. Product names come from filenames.
+New products start at $0.
+</p>
+
+<label>CHOOSE PRODUCT PHOTOS</label>
 <input id="bulkPhotos" type="file" accept="image/*" multiple>
-<button id="uploadPhotosBtn" class="gold" type="button">UPLOAD SELECTED PHOTOS</button>
-<p id="bulkMessage" class="muted"></p>
+
+<button id="uploadPhotosBtn" class="gold" type="button">
+UPLOAD SELECTED PHOTOS
+</button>
+
+<p id="bulkMessage" aria-live="polite"></p>
 </div>
+
 <div class="admin-section">
 <h3>ADD / EDIT ONE PRODUCT</h3>
+
 <form id="productForm">
 <input type="hidden" id="editId">
-<label for="productName">PRODUCT NAME</label><input id="productName" maxlength="120" required>
-<label for="productDescription">DESCRIPTION</label><textarea id="productDescription" maxlength="1000"></textarea>
-<label for="productPrice">PRICE (USD)</label><input id="productPrice" type="number" min="0" step="0.01" required>
-<label for="productPhoto">PRODUCT PHOTO</label><input id="productPhoto" type="file" accept="image/*">
-<button id="saveProductBtn" class="gold" type="submit">SAVE PRODUCT</button>
-<button id="cancelEditBtn" class="dark" type="button">CLEAR FORM</button>
+
+<label>PRODUCT NAME</label>
+<input id="productName" maxlength="120" required>
+
+<label>DESCRIPTION</label>
+<textarea id="productDescription" maxlength="1000"></textarea>
+
+<label>PRICE (USD)</label>
+<input id="productPrice" type="number" min="0" step="0.01" required>
+
+<label>PRODUCT PHOTO</label>
+<input id="productPhoto" type="file" accept="image/*">
+
+<button id="saveProductBtn" class="gold" type="submit">
+SAVE PRODUCT
+</button>
+
+<button id="cancelEditBtn" class="dark" type="button">
+CLEAR FORM
+</button>
 </form>
+
 <p id="adminMessage" aria-live="polite"></p>
-<h3>MANAGE PRODUCTS</h3><div id="adminProductList"></div>
+
+<h3>MANAGE PRODUCTS</h3>
+<div id="adminProductList"></div>
 </div>
 </div>
 </section>
+
 <script>
 const SUPABASE_URL="https://ncitweqrtjtczpleufaj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn";
-const ADMIN_EMAIL="lyricsforthestreet@gmail.com";
+
+const MANAGER_EMAIL="fleurissaintatsel@gmail.com";
 const BUCKET="product-images";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=id=>document.getElementById(id);let products=[],currentAdmin=null;
-const DEFAULT_SECTIONS=[
-{slot:1,title:"CREATIVE DESIGNS",description:"Original artwork and bold ideas made to stand out.",image:"https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=900&auto=format&fit=crop"},
-{slot:2,title:"OUR PRODUCTS",description:"Explore the collection and find something you love.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop"},
-{slot:3,title:"QUALITY & STYLE",description:"Fresh style, creativity, and quality in every detail.",image:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=900&auto=format&fit=crop"}];
-let homeSections=DEFAULT_SECTIONS.map(x=>({...x}));
-function safeImageUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
-function money(v){return Number(v||0).toFixed(2)}
-function filenameToName(name){return name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim()||"New Product"}
-function isAdmin(){return !!currentAdmin&&(currentAdmin.email||"").toLowerCase()===ADMIN_EMAIL}
-async function uploadImage(file){if(!isAdmin())throw new Error("Admin access required.");if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");if(file.size>10*1024*1024)throw new Error(file.name+" is larger than 10 MB.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error}=await supabaseClient.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(error)throw error;return supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
-async function loadHomeSections(){const {data,error}=await supabaseClient.from("homepage_sections").select("slot,title,description,image").order("slot");if(error)throw error;if(data&&data.length){const bySlot=new Map(data.map(row=>[Number(row.slot),row]));homeSections=DEFAULT_SECTIONS.map(def=>({...def,...(bySlot.get(def.slot)||{})}));}}
-function renderHomeEditor(){const host=$("homeEditor");host.replaceChildren();homeSections.slice().sort((a,b)=>a.slot-b.slot).forEach(section=>{const box=document.createElement("div");box.className="home-edit-row";const preview=document.createElement("img");preview.src=safeImageUrl(section.image)||"";preview.alt="Homepage picture "+section.slot;const form=document.createElement("div");const label=document.createElement("label");label.textContent="PICTURE "+section.slot;const title=document.createElement("input");title.maxLength=100;title.value=section.title||"";const desc=document.createElement("textarea");desc.maxLength=500;desc.value=section.description||"";const fileLabel=document.createElement("label");fileLabel.textContent="REPLACE PICTURE";const file=document.createElement("input");file.type="file";file.accept="image/*";const save=document.createElement("button");save.className="gold";save.type="button";save.textContent="SAVE PICTURE "+section.slot;save.addEventListener("click",async()=>{if(!isAdmin())return;$("homeMessage").textContent="Saving picture "+section.slot+"...";save.disabled=true;try{let image=section.image;if(file.files[0])image=await uploadImage(file.files[0]);const payload={slot:section.slot,title:title.value.trim(),description:desc.value.trim(),image};const {error}=await supabaseClient.from("homepage_sections").upsert(payload,{onConflict:"slot"});if(error)throw error;homeSections=homeSections.map(s=>s.slot===section.slot?payload:s);preview.src=safeImageUrl(image)||"";file.value="";$("homeMessage").textContent="Picture "+section.slot+" updated."}catch(err){$("homeMessage").textContent="Could not save picture: "+err.message}finally{save.disabled=false}});form.append(label,title,desc,fileLabel,file,save);box.append(preview,form);host.append(box)})}
-async function loadProducts(){const {data,error}=await supabaseClient.from("products").select("id,name,description,price,image,created_at").order("created_at",{ascending:true});if(error)throw error;products=(data||[]).map(p=>({...p,price:Number(p.price||0)}));renderAdminProducts()}
-function renderAdminProducts(){const list=$("adminProductList");list.replaceChildren();if(!products.length){list.textContent="No products yet.";return}products.forEach(p=>{const item=document.createElement("div");item.className="admin-product";const title=document.createElement("strong");title.textContent=p.name+" — $"+money(p.price);const desc=document.createElement("p");desc.className="muted";desc.textContent=p.description||"";const actions=document.createElement("div");actions.className="admin-actions";const edit=document.createElement("button");edit.className="dark";edit.textContent="EDIT";edit.onclick=()=>{if(!isAdmin())return;$("editId").value=p.id;$("productName").value=p.name||"";$("productDescription").value=p.description||"";$("productPrice").value=money(p.price);$("productPhoto").value="";$("saveProductBtn").textContent="UPDATE PRODUCT";$("productForm").scrollIntoView({behavior:"smooth"})};const del=document.createElement("button");del.className="red";del.textContent="DELETE";del.onclick=()=>deleteProduct(p);actions.append(edit,del);item.append(title,desc,actions);list.append(item)})}
-function showAdminSession(user){currentAdmin=user;const allowed=isAdmin();$("adminLogin").style.display=allowed?"none":"block";$("adminEditor").style.display=allowed?"block":"none";if(allowed){$("signedInAs").textContent="SIGNED IN AS "+user.email;refreshManager()}}
-async function refreshManager(){try{await Promise.all([loadProducts(),loadHomeSections()]);renderHomeEditor()}catch(err){$("adminMessage").textContent="Could not load manager data: "+err.message}}
-async function deleteProduct(p){if(!isAdmin()){$("adminMessage").textContent="Admin access required.";return}if(!confirm('Delete "'+p.name+'"?'))return;const {error}=await supabaseClient.from("products").delete().eq("id",p.id);$("adminMessage").textContent=error?"Delete failed: "+error.message:"Product deleted.";if(!error)await loadProducts()}
-function clearProductForm(){$("productForm").reset();$("editId").value="";$("saveProductBtn").textContent="SAVE PRODUCT"}
+
+const supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+const $=id=>document.getElementById(id);
+let products=[];
+let currentAdmin=null;
+
+function isAdmin(){
+return !!currentAdmin &&
+(currentAdmin.email||"").toLowerCase()===MANAGER_EMAIL;
+}
+
+function money(v){
+return Number(v||0).toFixed(2);
+}
+
+function filenameToName(name){
+return name.replace(/\.[^.]+$/,"")
+.replace(/[_-]+/g," ")
+.replace(/\s+/g," ").trim()||"New Product";
+}
+
+async function uploadImage(file){
+if(!isAdmin()) throw new Error("Manager access required.");
+if(!file||!file.type.startsWith("image/"))
+throw new Error("Choose an image file.");
+if(file.size>10*1024*1024)
+throw new Error(file.name+" is larger than 10 MB.");
+
+const ext=(file.name.split(".").pop()||"jpg")
+.toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+
+const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+
+const {error}=await supabaseClient.storage
+.from(BUCKET)
+.upload(path,file,{
+cacheControl:"3600",
+upsert:false,
+contentType:file.type
+});
+
+if(error) throw error;
+
+return supabaseClient.storage
+.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function loadProducts(){
+const {data,error}=await supabaseClient
+.from("products")
+.select("id,name,description,price,image,created_at")
+.order("created_at",{ascending:true});
+
+if(error) throw error;
+
+products=(data||[]).map(p=>({
+...p,price:Number(p.price||0)
+}));
+
+renderProducts();
+}
+
+function renderProducts(){
+const list=$("adminProductList");
+list.replaceChildren();
+
+if(!products.length){
+list.textContent="No products yet.";
+return;
+}
+
+products.forEach(p=>{
+const item=document.createElement("div");
+item.className="admin-product";
+
+const title=document.createElement("strong");
+title.textContent=p.name+" — $"+money(p.price);
+
+const desc=document.createElement("p");
+desc.className="muted";
+desc.textContent=p.description||"";
+
+const actions=document.createElement("div");
+actions.className="admin-actions";
+
+const edit=document.createElement("button");
+edit.className="dark";
+edit.textContent="EDIT";
+
+edit.onclick=()=>{
+if(!isAdmin()) return;
+
+$("editId").value=p.id;
+$("productName").value=p.name||"";
+$("productDescription").value=p.description||"";
+$("productPrice").value=money(p.price);
+$("productPhoto").value="";
+$("saveProductBtn").textContent="UPDATE PRODUCT";
+
+$("productForm").scrollIntoView({behavior:"smooth"});
+};
+
+const del=document.createElement("button");
+del.className="red";
+del.textContent="DELETE";
+del.onclick=()=>deleteProduct(p);
+
+actions.append(edit,del);
+item.append(title,desc,actions);
+list.append(item);
+});
+}
+
+async function deleteProduct(p){
+if(!isAdmin()) return;
+
+if(!confirm('Delete "'+p.name+'"?')) return;
+
+const {error}=await supabaseClient
+.from("products")
+.delete()
+.eq("id",p.id);
+
+$("adminMessage").textContent=
+error?"Delete failed: "+error.message:"Product deleted.";
+
+if(!error) await loadProducts();
+}
+
+function clearProductForm(){
+$("productForm").reset();
+$("editId").value="";
+$("saveProductBtn").textContent="SAVE PRODUCT";
+}
+
+function showAdminSession(user){
+currentAdmin=user;
+
+const allowed=isAdmin();
+
+$("adminLogin").style.display=allowed?"none":"block";
+$("adminEditor").style.display=allowed?"block":"none";
+
+if(allowed){
+$("signedInAs").textContent="SIGNED IN AS "+user.email;
+refreshManager();
+}
+}
+
+async function refreshManager(){
+try{
+await loadProducts();
+}catch(err){
+$("adminMessage").textContent=
+"Could not load products: "+err.message;
+}
+}
+
 $("cancelEditBtn").addEventListener("click",clearProductForm);
-$("uploadPhotosBtn").addEventListener("click",async()=>{if(!isAdmin())return;const files=Array.from($("bulkPhotos").files||[]);if(!files.length){$("bulkMessage").textContent="Choose photos first.";return}if(files.length>21){$("bulkMessage").textContent="Maximum 21 photos.";return}const btn=$("uploadPhotosBtn");btn.disabled=true;let success=0,failed=[];for(let i=0;i<files.length;i++){const file=files[i];$("bulkMessage").textContent="Uploading "+(i+1)+" of "+files.length;try{const image=await uploadImage(file);const {error}=await supabaseClient.from("products").insert({name:filenameToName(file.name),description:"",price:0,image});if(error)throw error;success++}catch(err){failed.push(file.name+": "+err.message)}}$("bulkPhotos").value="";btn.disabled=false;$("bulkMessage").textContent=success+" of "+files.length+" photos added."+(failed.length?" Failed: "+failed.join(" | "):"");await loadProducts()});
-$("productForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin()){$("adminMessage").textContent="Admin access required.";return}const id=$("editId").value,file=$("productPhoto").files[0];const payload={name:$("productName").value.trim(),description:$("productDescription").value.trim(),price:Number($("productPrice").value)};if(!payload.name||!Number.isFinite(payload.price)||payload.price<0){$("adminMessage").textContent="Enter a valid name and price.";return}const btn=$("saveProductBtn");btn.disabled=true;try{if(file)payload.image=await uploadImage(file);let result;if(id)result=await supabaseClient.from("products").update(payload).eq("id",id);else{if(!payload.image)throw new Error("Choose a product photo.");result=await supabaseClient.from("products").insert(payload)}if(result.error)throw result.error;$("adminMessage").textContent="Product saved!";clearProductForm();await loadProducts()}catch(err){$("adminMessage").textContent="Error: "+err.message}finally{btn.disabled=false}});
-$("sendLinkBtn").addEventListener("click",async()=>{const email=$("adminEmail").value.trim().toLowerCase();if(email!==ADMIN_EMAIL){$("authMessage").textContent="This email is not authorized.";return}$("sendLinkBtn").disabled=true;$("authMessage").textContent="Sending login link...";const {error}=await supabaseClient.auth.signInWithOtp({email:ADMIN_EMAIL,options:{shouldCreateUser:false,emailRedirectTo:location.href.split("#")[0].split("?")[0]}});$("sendLinkBtn").disabled=false;$("authMessage").textContent=error?"Sign-in error: "+error.message:"Login link sent. Check your email."});
-$("signOutBtn").addEventListener("click",async()=>{await supabaseClient.auth.signOut();showAdminSession(null)});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user&&(user.email||"").toLowerCase()!==ADMIN_EMAIL){supabaseClient.auth.signOut();showAdminSession(null);$("authMessage").textContent="This account is not authorized.";return}showAdminSession(user)});
-(async()=>{const {data}=await supabaseClient.auth.getSession();showAdminSession(data.session?.user||null)})();
+
+$("uploadPhotosBtn").addEventListener("click",async()=>{
+if(!isAdmin()) return;
+
+const files=Array.from($("bulkPhotos").files||[]);
+
+if(!files.length){
+$("bulkMessage").textContent="Choose photos first.";
+return;
+}
+
+if(files.length>21){
+$("bulkMessage").textContent="Maximum 21 photos.";
+return;
+}
+
+const btn=$("uploadPhotosBtn");
+btn.disabled=true;
+
+let success=0;
+let failed=[];
+
+for(let i=0;i<files.length;i++){
+const file=files[i];
+
+$("bulkMessage").textContent=
+"Uploading "+(i+1)+" of "+files.length;
+
+try{
+const image=await uploadImage(file);
+
+const {error}=await supabaseClient
+.from("products")
+.insert({
+name:filenameToName(file.name),
+description:"",
+price:0,
+image
+});
+
+if(error) throw error;
+success++;
+
+}catch(err){
+failed.push(file.name+": "+err.message);
+}
+}
+
+$("bulkPhotos").value="";
+btn.disabled=false;
+
+$("bulkMessage").textContent=
+success+" of "+files.length+" photos added."+
+(failed.length?" Failed: "+failed.join(" | "):"");
+
+await loadProducts();
+});
+
+$("productForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+if(!isAdmin()){
+$("adminMessage").textContent="Manager access required.";
+return;
+}
+
+const id=$("editId").value;
+const file=$("productPhoto").files[0];
+
+const payload={
+name:$("productName").value.trim(),
+description:$("productDescription").value.trim(),
+price:Number($("productPrice").value)
+};
+
+if(!payload.name||!Number.isFinite(payload.price)||payload.price<0){
+$("adminMessage").textContent="Enter a valid name and price.";
+return;
+}
+
+const btn=$("saveProductBtn");
+btn.disabled=true;
+
+try{
+if(file) payload.image=await uploadImage(file);
+
+let result;
+
+if(id){
+result=await supabaseClient
+.from("products")
+.update(payload)
+.eq("id",id);
+}else{
+if(!payload.image)
+throw new Error("Choose a product photo.");
+
+result=await supabaseClient
+.from("products")
+.insert(payload);
+}
+
+if(result.error) throw result.error;
+
+$("adminMessage").textContent="Product saved!";
+clearProductForm();
+await loadProducts();
+
+}catch(err){
+$("adminMessage").textContent="Error: "+err.message;
+}finally{
+btn.disabled=false;
+}
+});
+
+$("sendLinkBtn").addEventListener("click",async()=>{
+const email=$("adminEmail").value.trim().toLowerCase();
+
+if(email!==MANAGER_EMAIL){
+$("authMessage").textContent="Unauthorized email.";
+return;
+}
+
+const btn=$("sendLinkBtn");
+btn.disabled=true;
+$("authMessage").textContent="Sending login link...";
+
+const {error}=await supabaseClient.auth.signInWithOtp({
+email:MANAGER_EMAIL,
+options:{
+shouldCreateUser:false,
+emailRedirectTo:location.href.split("#")[0].split("?")[0]
+}
+});
+
+btn.disabled=false;
+
+$("authMessage").textContent=
+error?"Login error: "+error.message:
+"Login link sent. Check your email.";
+});
+
+$("signOutBtn").addEventListener("click",async()=>{
+await supabaseClient.auth.signOut();
+showAdminSession(null);
+});
+
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+const user=session?.user||null;
+
+if(user&&(user.email||"").toLowerCase()!==MANAGER_EMAIL){
+supabaseClient.auth.signOut();
+showAdminSession(null);
+$("authMessage").textContent="Unauthorized account.";
+return;
+}
+
+showAdminSession(user);
+});
+
+(async()=>{
+const {data}=await supabaseClient.auth.getSession();
+showAdminSession(data.session?.user||null);
+})();
 </script>
 </body>
 </html>
