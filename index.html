@@ -1,56 +1,617 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>24K PRO SHOP X FA7ART PRO</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        * { box-sizing: border-box; }
-        html { min-height: 100%; background: #050505; }
-        body { margin: 0; padding-bottom: 105px; min-height: 100vh; background: #050505; color: #fff; font-family: Arial, sans-serif; }
-        header { text-align: center; padding: 25px 10px; }
-        form { max-width: 300px; margin: auto; padding: 20px; background: #333; border-radius: 5px; }
-        label { display: block; margin-bottom: 10px; }
-        input { width: 100%; padding: 10px; margin-bottom: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K PRO SHOP X FA7ART PRO</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#050505}
+body{margin:0;padding-bottom:105px;min-height:100vh;background:#050505;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px}
+header h1{margin:0;color:#d6b65e;font-family:Georgia,serif;font-size:clamp(18px,4vw,26px);letter-spacing:2px}
+.page{display:none;min-height:calc(100vh - 190px)}
+.page.active{display:block}
+.panel{margin:22px 4%;padding:18px;background:#111}
+h2,h3{color:#d6b65e}
+.center{text-align:center}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#080808;color:#fff;border:0;border-bottom:1px solid #555;font:inherit}
+textarea{min-height:75px}
+label{display:block;color:#d6b65e;margin-top:10px;font-size:13px}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px 14px;font-weight:bold;margin:4px}
+button:disabled{opacity:.55;cursor:wait}
+.gold{background:#d6b65e;color:#080808}
+.dark{background:#252525;color:#fff}
+#homePage{padding:28px 5% 55px;text-align:center}
+#homePage p{color:#ccc;line-height:1.6}
+.collection-heading{margin:0 auto 10px;color:#d6b65e;font-family:Georgia,serif;font-size:clamp(25px,5vw,38px);letter-spacing:3px}
+.collection-intro{max-width:680px;margin:0 auto 24px}
+.collection-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1100px;margin:24px auto}
+.collection-card{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #b99b48;border-radius:14px;background:#111}
+.collection-card img{width:100%;height:100%;display:block;object-fit:cover;filter:brightness(.72)}
+.collection-card-copy{position:absolute;inset:auto 0 0;padding:48px 16px 18px;text-align:left;background:linear-gradient(transparent,#050505 78%)}
+.collection-card h3{margin:0 0 7px;color:#f0d27c;font-size:18px;letter-spacing:1.5px}
+.collection-card p{margin:0;color:#fff!important;font-size:14px}
+.collection-cta{margin-top:6px;padding:13px 20px}
+#productsTitle{text-align:center;padding-top:20px}
+.product-tools{padding:10px 4%}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 4% 35px}
+.card{background:#111;overflow:hidden;text-align:center;padding-bottom:12px}
+.card img,.placeholder{width:100%;height:165px;object-fit:cover;background:#222}
+.placeholder{display:grid;place-items:center;color:#d6b65e;font-size:12px}
+.card h3{font-size:15px;padding:0 8px}
+.card p{font-size:13px;color:#ccc;padding:0 8px}
+.price{color:#d6b65e!important;font-weight:bold;font-size:18px!important}
+#shopMessage{color:#d6b65e;text-align:center;overflow-wrap:anywhere;min-height:20px}
+.cart-item{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #333}
+.total{text-align:right;color:#d6b65e;font-size:20px;font-weight:bold;margin:18px 0}
+.payment-info{background:#19160e;padding:16px;margin:15px 0;color:#ddd;line-height:1.7}
+.payment-info strong{color:#e4c36b}
+.cash-tag{font-size:22px;color:#d6b65e;font-weight:bold;text-align:center;padding:12px}
+.muted{color:#aaa;font-size:13px;line-height:1.5}
+.site-footer{text-align:center;color:#888;font-size:10px;letter-spacing:.3px;line-height:1.8;padding:35px 20px 45px;background:#090909}
+.site-footer p{margin:7px auto;max-width:650px}
+.site-footer strong{color:#d6b65e}
+.footer-brand{font-family:Georgia,serif;font-size:13px;letter-spacing:1.5px}
+.footer-powered{margin-top:20px!important;color:#d6b65e}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);background:#111;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:10}
+.nav-button{background:none;color:white;margin:0;padding:7px 2px;font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nav-button.active{color:#ffcc55}
+.nav-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-label{font-size:12px}
+.admin-item{background:#181818;padding:13px;margin:10px 0}
+.admin-item button{margin-top:8px}
+.admin-section{border-top:1px solid #333;padding-top:15px;margin-top:20px}
+.status{color:#d6b65e;overflow-wrap:anywhere}
+@media(min-width:650px){
+.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
+
 <body>
-    <header>
-        <h1>Welcome to 24K PRO SHOP</h1>
-    </header>
+<header><h1>24K PRO SHOP X FA7ART PRO</h1></header>
 
-    <section id="signup">
-        <h2>Sign Up</h2>
-        <form action="/signup" method="POST">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required>
+<main id="homePage" class="page active">
+<section aria-labelledby="collectionTitle">
+<h2 id="collectionTitle" class="collection-heading">OUR COLLECTION</h2>
+<p class="collection-intro">Discover creative designs, standout pieces, and the latest from 24K PRO SHOP X FA7ART PRO.</p>
+<div class="collection-grid" id="collectionGrid"></div>
+<button class="gold collection-cta" onclick="showPage('productsPage')">EXPLORE PRODUCTS</button>
+</section>
+</main>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+<main id="productsPage" class="page">
+<h2 id="productsTitle">OUR PRODUCTS</h2>
+<div class="product-tools"><input id="productSearch" type="search" placeholder="Search products..."></div>
+<div id="shop" class="product-grid"></div>
+<p id="shopMessage"></p>
+</main>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
+<main id="cartPage" class="page">
+<section class="panel">
+<h2 class="center">YOUR SHOPPING CART</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div id="cartTotal" class="total">TOTAL: $0.00</div>
+<div class="checkout-box">
+<h3 class="center">CHECKOUT</h3>
+<p class="muted center">Ready to order? Enter your details below.</p>
+<form id="checkoutForm">
+<label for="customerName">YOUR NAME</label>
+<input id="customerName" required maxlength="100" placeholder="Full name">
+<label for="customerEmail">EMAIL ADDRESS</label>
+<input id="customerEmail" type="email" required placeholder="Your email">
+<label for="customerPhone">PHONE NUMBER</label>
+<input id="customerPhone" type="tel" required placeholder="Your phone number">
+<label for="customerAddress">DELIVERY ADDRESS</label>
+<textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
+<label for="paymentMethod">PAYMENT METHOD</label>
+<select id="paymentMethod" required><option value="Cash App">Cash App</option></select>
+<div class="payment-info">
+<strong>CASH APP PAYMENT</strong>
+<p>After submitting your order, follow the Cash App payment instructions below.</p>
+<div class="cash-tag" id="cashTagDisplay">$YOURCASHTAG</div>
+<p class="muted">Replace the placeholder with your actual Cash App username.</p>
+<p>Once you send payment, our team will manually confirm your order.</p>
+</div>
+<label for="orderNotes">ORDER NOTES (OPTIONAL)</label>
+<textarea id="orderNotes" placeholder="Anything else we should know?"></textarea>
+<button type="submit" class="gold" style="width:100%;padding:15px">SUBMIT MY ORDER</button>
+</form>
+<p id="checkoutMessage" class="center muted" aria-live="polite"></p>
+</div>
+</section>
+</main>
 
-            <input type="submit" value="Sign Up">
-        </form>
-    </section>
+<!-- ADMIN LOGIN AND MANAGER -->
+<main id="adminPage" class="page">
+<section class="panel">
+<h2 class="center">SHOP ADMIN</h2>
 
-    <section id="login">
-        <h2>Log In</h2>
-        <form action="/login" method="POST">
-            <label for="login-email">Email:</label>
-            <input type="email" id="login-email" name="email" required>
+<div id="adminLogin">
+<p class="muted center">Authorized shop management only.</p>
+<label for="adminEmail">ADMIN EMAIL</label>
+<input id="adminEmail" type="email" placeholder="Enter your admin email" autocomplete="email">
+<button id="loginButton" class="gold" style="width:100%">SEND LOGIN LINK</button>
+<p id="loginMessage" class="status center" aria-live="polite"></p>
+</div>
 
-            <label for="login-password">Password:</label>
-            <input type="password" id="login-password" name="password" required>
+<div id="adminManager" hidden>
+<h3 class="center">MANAGER DASHBOARD</h3>
+<p class="status center">ADMIN ACCESS VERIFIED</p>
+<button class="dark" onclick="adminRefresh()" style="width:100%">REFRESH MANAGER</button>
 
-            <input type="submit" value="Log In">
-        </form>
-    </section>
+<div class="admin-section">
+<h3>ADD / EDIT PRODUCT</h3>
+<input type="hidden" id="editProductId">
+<label>PRODUCT NAME</label>
+<input id="adminProductName" placeholder="Product name">
+<label>DESCRIPTION</label>
+<textarea id="adminProductDescription" placeholder="Product description"></textarea>
+<label>PRICE</label>
+<input id="adminProductPrice" type="number" min="0" step="0.01" placeholder="0.00">
+<label>IMAGE URL</label>
+<input id="adminProductImage" type="url" placeholder="https://example.com/image.jpg">
+<button class="gold" style="width:100%" onclick="saveProduct()">SAVE PRODUCT</button>
+<button class="dark" style="width:100%" onclick="clearProductForm()">CLEAR FORM</button>
+<p id="productAdminMessage" class="status"></p>
+</div>
 
-    <footer>
-        <p>&copy; 2023 24K PRO SHOP. All rights reserved.</p>
-    </footer>
+<div class="admin-section">
+<h3>MANAGE PRODUCTS</h3>
+<div id="adminProductList"></div>
+</div>
+
+<div class="admin-section">
+<h3>EDIT HOMEPAGE COLLECTION</h3>
+<p class="muted">Change the three collection cards shown on your homepage.</p>
+<div id="adminSections"></div>
+<button class="gold" style="width:100%" onclick="saveSections()">SAVE HOMEPAGE CHANGES</button>
+<p id="sectionAdminMessage" class="status"></p>
+</div>
+
+<button class="dark" style="width:100%;margin-top:25px" onclick="adminLogout()">LOG OUT</button>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<p class="footer-brand"><strong>24K PRO SHOP X FA7ART PRO</strong></p>
+<p>More Than a Shop. It's a Movement.</p>
+<p>Built Different. Made for Every Generation.</p>
+<p>We believe style is more than what you wear. It's how you represent yourself.</p>
+<p>Every detail matters. Every collection has a purpose. Every customer is part of the story.</p>
+<p>Our mission is to bring quality, creativity, and originality together in one place.</p>
+<p>Explore the collection. Discover your style. Make your own statement.</p>
+<p>Thanks for your support, your trust, and for helping us grow.</p>
+<p>Thank you for being part of the 24K PRO SHOP X FA7ART PRO community.</p>
+<p class="footer-powered">POWERED BY 24K PRO SHOP X FA7ART PRO © 2026</p>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+<button class="nav-button active" data-page="homePage">
+<span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span>
+<span class="nav-label">Home</span></button>
+
+<button class="nav-button" data-page="productsPage">
+<span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+<span class="nav-label">Products</span></button>
+
+<button class="nav-button" data-page="cartPage">
+<span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
+<span class="nav-label">Cart</span></button>
+
+<button class="nav-button" data-page="adminPage">
+<span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+<span class="nav-label">Admin</span></button>
+</nav>
+
+<script>
+const SUPABASE_URL="https://ncitweqrtjtczpleufaj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Oebl5HnbFxGJhwUCCcxYCQ_S9o3W1Kn";
+const ADMIN_EMAIL="lyricsforthestreet@gmail.com";
+const CASH_APP_TAG="YOURCASHTAG";
+
+const supabaseClient=window.supabase.createClient(
+SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY
+);
+
+const $=id=>document.getElementById(id);
+let products=[],cart=[],isAdmin=false;
+
+const DEFAULT_SECTIONS=[
+{slot:1,title:"CREATIVE DESIGNS",description:"Original artwork and bold ideas made to stand out.",image:"https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=900&auto=format&fit=crop"},
+{slot:2,title:"OUR PRODUCTS",description:"Explore the collection and find something you love.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop"},
+{slot:3,title:"QUALITY & STYLE",description:"Fresh style, creativity, and quality in every detail.",image:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=900&auto=format&fit=crop"}
+];
+
+let homeSections=DEFAULT_SECTIONS.map(x=>({...x}));
+
+$("cashTagDisplay").textContent="$"+CASH_APP_TAG.replace(/^\$/,"");
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-button").forEach(b=>{
+b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function safeImageUrl(v){
+try{
+const u=new URL(v);
+return ["http:","https:"].includes(u.protocol)?u.href:"";
+}catch{return ""}
+}
+
+function money(v){return Number(v||0).toFixed(2)}
+
+function renderHome(){
+const grid=$("collectionGrid");
+grid.replaceChildren();
+homeSections.slice().sort((a,b)=>a.slot-b.slot).forEach(s=>{
+const a=document.createElement("article");
+a.className="collection-card";
+const img=document.createElement("img");
+img.src=safeImageUrl(s.image);
+img.alt=s.title||"Collection image";
+const c=document.createElement("div");
+c.className="collection-card-copy";
+const h=document.createElement("h3");
+h.textContent=s.title||"";
+const p=document.createElement("p");
+p.textContent=s.description||"";
+c.append(h,p);
+a.append(img,c);
+grid.append(a);
+});
+}
+
+async function loadHomeSections(){
+const {data,error}=await supabaseClient.from("homepage_sections")
+.select("slot,title,description,image").order("slot");
+if(error){console.warn(error.message);renderHome();return}
+if(data&&data.length){
+const map=new Map(data.map(r=>[Number(r.slot),r]));
+homeSections=DEFAULT_SECTIONS.map(d=>({...d,...(map.get(d.slot)||{})}));
+}
+renderHome();
+}
+
+function displayProducts(items){
+const host=$("shop");
+host.replaceChildren();
+if(!items.length){
+$("shopMessage").textContent="No products found yet.";
+return;
+}
+$("shopMessage").textContent="";
+items.forEach(p=>{
+const card=document.createElement("article");
+card.className="card";
+const url=safeImageUrl(p.image);
+if(url){
+const img=document.createElement("img");
+img.src=url;
+img.alt=p.name||"Product";
+img.onerror=()=>{
+const ph=document.createElement("div");
+ph.className="placeholder";
+ph.textContent="IMAGE NOT AVAILABLE";
+img.replaceWith(ph);
+};
+card.append(img);
+}else{
+const ph=document.createElement("div");
+ph.className="placeholder";
+ph.textContent="NO PHOTO";
+card.append(ph);
+}
+const h=document.createElement("h3");
+h.textContent=p.name||"";
+const d=document.createElement("p");
+d.textContent=p.description||"";
+const pr=document.createElement("p");
+pr.className="price";
+pr.textContent="$"+money(p.price);
+const add=document.createElement("button");
+add.className="gold";
+add.textContent="ADD TO CART";
+add.onclick=()=>{
+cart.push(p);
+renderCart();
+showPage("cartPage");
+};
+card.append(h,d,pr,add);
+host.append(card);
+});
+}
+
+function filterProducts(){
+const term=$("productSearch").value.toLowerCase();
+displayProducts(products.filter(p=>
+(p.name||"").toLowerCase().includes(term)||
+(p.description||"").toLowerCase().includes(term)
+));
+}
+
+$("productSearch").addEventListener("input",filterProducts);
+
+async function loadProducts(){
+$("shopMessage").textContent="Loading products...";
+const {data,error}=await supabaseClient.from("products")
+.select("id,name,description,price,image,created_at")
+.order("created_at",{ascending:true});
+if(error){
+$("shopMessage").textContent="Could not load products: "+error.message;
+return;
+}
+products=(data||[]).map(p=>({...p,price:Number(p.price||0)}));
+filterProducts();
+}
+
+function renderCart(){
+const box=$("cartItems");
+box.replaceChildren();
+if(!cart.length)box.textContent="Your cart is empty.";
+cart.forEach((p,i)=>{
+const row=document.createElement("div");
+row.className="cart-item";
+const name=document.createElement("span");
+name.textContent=p.name+" — $"+money(p.price);
+const remove=document.createElement("button");
+remove.className="dark";
+remove.textContent="REMOVE";
+remove.onclick=()=>{
+cart.splice(i,1);
+renderCart();
+};
+row.append(name,remove);
+box.append(row);
+});
+$("cartTotal").textContent="TOTAL: $"+money(cart.reduce((s,p)=>s+Number(p.price||0),0));
+}
+
+// CHECKOUT
+$("checkoutForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(!cart.length){
+$("checkoutMessage").textContent="Your cart is empty. Add a product first.";
+return;
+}
+const name=$("customerName").value.trim();
+const email=$("customerEmail").value.trim();
+const phone=$("customerPhone").value.trim();
+const address=$("customerAddress").value.trim();
+const notes=$("orderNotes").value.trim();
+const total=cart.reduce((s,p)=>s+Number(p.price||0),0);
+const items=cart.map((p,i)=>(i+1)+". "+p.name+" - $"+money(p.price)).join("\n");
+const subject="New order - 24K PRO SHOP X FA7ART PRO";
+const body="NEW CUSTOMER ORDER\n\nCustomer: "+name+"\nEmail: "+email+"\nPhone: "+phone+"\nDelivery address: "+address+"\n\nPRODUCTS:\n"+items+"\n\nTOTAL: $"+money(total)+"\nPayment method: Cash App\nCash App: $"+CASH_APP_TAG+"\nOrder notes: "+(notes||"None")+"\n\nPayment must be manually verified by the shop.";
+window.location.href="mailto:marckenssavois0@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+$("checkoutMessage").textContent="Your email app will open with your order details. Send the email to submit your order.";
+});
+
+// ADMIN AUTHENTICATION
+function setAdminView(active){
+isAdmin=active;
+$("adminLogin").hidden=active;
+$("adminManager").hidden=!active;
+}
+
+async function verifyAdmin(session){
+const email=session?.user?.email?.toLowerCase();
+if(!session||email!==ADMIN_EMAIL.toLowerCase()){
+setAdminView(false);
+if(session)await supabaseClient.auth.signOut();
+return false;
+}
+setAdminView(true);
+await adminRefresh();
+return true;
+}
+
+$("loginButton").addEventListener("click",async()=>{
+const email=$("adminEmail").value.trim().toLowerCase();
+if(email!==ADMIN_EMAIL.toLowerCase()){
+$("loginMessage").textContent="This email is not authorized.";
+return;
+}
+const btn=$("loginButton");
+btn.disabled=true;
+$("loginMessage").textContent="Sending secure login link...";
+const {error}=await supabaseClient.auth.signInWithOtp({
+email:ADMIN_EMAIL,
+options:{
+emailRedirectTo:window.location.href.split("#")[0]
+}
+});
+btn.disabled=false;
+$("loginMessage").textContent=error?
+"Login error: "+error.message:
+"LOGIN LINK SENT! Check your email and open the link on this website.";
+});
+
+async function adminLogout(){
+await supabaseClient.auth.signOut();
+setAdminView(false);
+$("loginMessage").textContent="You have logged out.";
+showPage("homePage");
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_IN"||event==="INITIAL_SESSION"){
+setTimeout(()=>verifyAdmin(session),0);
+}
+if(event==="SIGNED_OUT"){
+setAdminView(false);
+}
+});
+
+// PRODUCT MANAGER
+function clearProductForm(){
+$("editProductId").value="";
+$("adminProductName").value="";
+$("adminProductDescription").value="";
+$("adminProductPrice").value="";
+$("adminProductImage").value="";
+$("productAdminMessage").textContent="";
+}
+
+function editProduct(id){
+if(!isAdmin)return;
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+$("editProductId").value=p.id;
+$("adminProductName").value=p.name||"";
+$("adminProductDescription").value=p.description||"";
+$("adminProductPrice").value=p.price||0;
+$("adminProductImage").value=p.image||"";
+showPage("adminPage");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function saveProduct(){
+if(!isAdmin)return;
+const id=$("editProductId").value;
+const name=$("adminProductName").value.trim();
+const description=$("adminProductDescription").value.trim();
+const price=Number($("adminProductPrice").value);
+const image=$("adminProductImage").value.trim();
+
+if(!name||!Number.isFinite(price)||price<0){
+$("productAdminMessage").textContent="Enter a product name and valid price.";
+return;
+}
+if(image&&!safeImageUrl(image)){
+$("productAdminMessage").textContent="Enter a valid image URL.";
+return;
+}
+
+const record={name,description,price,image};
+let result;
+if(id){
+result=await supabaseClient.from("products").update(record).eq("id",id);
+}else{
+result=await supabaseClient.from("products").insert(record);
+}
+if(result.error){
+$("productAdminMessage").textContent="Could not save: "+result.error.message;
+return;
+}
+$("productAdminMessage").textContent="PRODUCT SAVED!";
+clearProductForm();
+await loadProducts();
+await renderAdminProducts();
+}
+
+async function deleteProduct(id){
+if(!isAdmin||!confirm("Delete this product?"))return;
+const {error}=await supabaseClient.from("products").delete().eq("id",id);
+if(error){
+alert("Could not delete product: "+error.message);
+return;
+}
+await loadProducts();
+await renderAdminProducts();
+}
+
+async function renderAdminProducts(){
+const box=$("adminProductList");
+box.replaceChildren();
+products.forEach(p=>{
+const item=document.createElement("div");
+item.className="admin-item";
+const title=document.createElement("strong");
+title.textContent=p.name+" — $"+money(p.price);
+const edit=document.createElement("button");
+edit.className="gold";
+edit.textContent="EDIT";
+edit.onclick=()=>editProduct(p.id);
+const del=document.createElement("button");
+del.className="dark";
+del.textContent="DELETE";
+del.onclick=()=>deleteProduct(p.id);
+item.append(title,document.createElement("br"),edit,del);
+box.append(item);
+});
+if(!products.length)box.textContent="No products available.";
+}
+
+// HOMEPAGE MANAGER
+function renderAdminSections(){
+const box=$("adminSections");
+box.replaceChildren();
+homeSections.forEach((s,i)=>{
+const wrap=document.createElement("div");
+wrap.className="admin-item";
+const heading=document.createElement("h3");
+heading.textContent="COLLECTION SLOT "+s.slot;
+const title=document.createElement("label");
+title.textContent="TITLE";
+const titleInput=document.createElement("input");
+titleInput.id="sectionTitle"+i;
+titleInput.value=s.title||"";
+const desc=document.createElement("label");
+desc.textContent="DESCRIPTION";
+const descInput=document.createElement("textarea");
+descInput.id="sectionDescription"+i;
+descInput.value=s.description||"";
+const image=document.createElement("label");
+image.textContent="IMAGE URL";
+const imageInput=document.createElement("input");
+imageInput.id="sectionImage"+i;
+imageInput.value=s.image||"";
+wrap.append(heading,title,titleInput,desc,descInput,image,imageInput);
+box.append(wrap);
+});
+}
+
+async function saveSections(){
+if(!isAdmin)return;
+const records=[];
+for(let i=0;i<homeSections.length;i++){
+const title=$("sectionTitle"+i).value.trim();
+const description=$("sectionDescription"+i).value.trim();
+const image=$("sectionImage"+i).value.trim();
+if(image&&!safeImageUrl(image)){
+$("sectionAdminMessage").textContent="Slot "+(i+1)+" has an invalid image URL.";
+return;
+}
+records.push({slot:homeSections[i].slot,title,description,image});
+}
+const {error}=await supabaseClient.from("homepage_sections")
+.upsert(records,{onConflict:"slot"});
+if(error){
+$("sectionAdminMessage").textContent="Could not save: "+error.message;
+return;
+}
+$("sectionAdminMessage").textContent="HOMEPAGE UPDATED!";
+await loadHomeSections();
+renderAdminSections();
+}
+
+async function adminRefresh(){
+if(!isAdmin)return;
+await Promise.all([loadProducts(),loadHomeSections()]);
+await renderAdminProducts();
+renderAdminSections();
+}
+
+// START
+(async()=>{
+renderHome();
+renderCart();
+await Promise.all([loadProducts(),loadHomeSections()]);
+const {data}=await supabaseClient.auth.getSession();
+if(data.session)await verifyAdmin(data.session);
+})();
+</script>
 </body>
 </html>
