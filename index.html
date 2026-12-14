@@ -79,6 +79,8 @@ button:disabled{opacity:.55;cursor:wait}
 .admin-section{border-top:1px solid #333;padding-top:15px;margin-top:20px}
 .status{color:#d6b65e;overflow-wrap:anywhere}
 .upload-preview{width:100%;height:190px;object-fit:cover;background:#222;margin:10px 0;display:none}
+#paymentCountdown{border:1px solid #d6b65e;border-radius:10px}
+#countdownTime{font-size:38px;letter-spacing:3px}
 @media(min-width:650px){
 .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .product-grid{grid-template-columns:repeat(3,1fr)}
@@ -130,9 +132,6 @@ button:disabled{opacity:.55;cursor:wait}
 <label for="customerPhone">PHONE NUMBER</label>
 <input id="customerPhone" type="tel" required placeholder="Your phone number">
 
-<label for="customerAddress">DELIVERY ADDRESS</label>
-<textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
-
 <label for="paymentMethod">PAYMENT METHOD</label>
 <select id="paymentMethod" required>
 <option value="Cash App">Cash App</option>
@@ -149,10 +148,18 @@ button:disabled{opacity:.55;cursor:wait}
 <label for="orderNotes">ORDER NOTES (OPTIONAL)</label>
 <textarea id="orderNotes" placeholder="Anything else we should know?"></textarea>
 
-<button type="submit" class="gold" style="width:100%;padding:15px">SUBMIT MY ORDER</button>
+<button id="submitOrderButton" type="submit" class="gold" style="width:100%;padding:15px">SUBMIT MY ORDER</button>
 </form>
 
 <p id="checkoutMessage" class="center muted" aria-live="polite"></p>
+
+<div id="paymentCountdown" class="payment-info center" hidden aria-live="polite">
+<strong>YOUR PAYMENT WINDOW</strong>
+<div id="countdownTime" class="cash-tag">05:00</div>
+<p id="countdownStatus">Complete your Cash App payment within 5 minutes.</p>
+<p id="orderReference" class="muted"></p>
+</div>
+
 </div>
 </section>
 </main>
@@ -344,6 +351,7 @@ let cart=[];
 let isAdmin=false;
 let productImageFile=null;
 let homeImageFiles={};
+let countdownInterval=null;
 
 const DEFAULT_SECTIONS=[
 {
@@ -581,9 +589,47 @@ $("cartTotal").textContent="TOTAL: $"+
 money(cart.reduce((s,p)=>s+Number(p.price||0),0));
 }
 
-// CHECKOUT
+// CHECKOUT + 5-MINUTE COUNTDOWN
 
-$("checkoutForm").addEventListener("submit",e=>{
+function startPaymentCountdown(expiration,orderId){
+const countdownBox=$("paymentCountdown");
+const countdownTime=$("countdownTime");
+const countdownStatus=$("countdownStatus");
+
+if(countdownInterval){
+clearInterval(countdownInterval);
+}
+
+countdownBox.hidden=false;
+$("orderReference").textContent="ORDER REFERENCE: "+orderId;
+
+function updateCountdown(){
+const remaining=Math.max(
+0,
+Math.floor((new Date(expiration).getTime()-Date.now())/1000)
+);
+
+const minutes=Math.floor(remaining/60);
+const seconds=remaining%60;
+
+countdownTime.textContent=
+String(minutes).padStart(2,"0")+":"+
+String(seconds).padStart(2,"0");
+
+if(remaining<=0){
+clearInterval(countdownInterval);
+countdownInterval=null;
+
+countdownStatus.textContent=
+"Your 5-minute payment window has ended. Contact the shop to confirm your order.";
+}
+}
+
+updateCountdown();
+countdownInterval=setInterval(updateCountdown,1000);
+}
+
+$("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
 if(!cart.length){
@@ -591,39 +637,75 @@ $("checkoutMessage").textContent="Your cart is empty. Add a product first.";
 return;
 }
 
+const button=$("submitOrderButton");
+button.disabled=true;
+button.textContent="SUBMITTING ORDER...";
+
+$("checkoutMessage").textContent="Saving your order...";
+$("paymentCountdown").hidden=true;
+
+try{
 const name=$("customerName").value.trim();
 const email=$("customerEmail").value.trim();
 const phone=$("customerPhone").value.trim();
-const address=$("customerAddress").value.trim();
 const notes=$("orderNotes").value.trim();
 
-const total=cart.reduce((s,p)=>s+Number(p.price||0),0);
+const items=cart.map(p=>({
+id:p.id,
+name:p.name,
+price:Number(p.price)
+}));
 
-const items=cart.map((p,i)=>
-(i+1)+". "+p.name+" - $"+money(p.price)
-).join("\n");
+const total=cart.reduce(
+(sum,p)=>sum+Number(p.price||0),0
+);
 
-const subject="New order - 24K PRO SHOP X FA7ART PRO";
+const {data,error}=await supabaseClient.rpc(
+"submit_shop_order",
+{
+p_customer_name:name,
+p_customer_email:email,
+p_customer_phone:phone,
+p_items:items,
+p_total:total,
+p_payment_method:"Cash App",
+p_order_notes:notes
+}
+);
 
-const body="NEW CUSTOMER ORDER\n\n"+
-"Customer: "+name+"\n"+
-"Email: "+email+"\n"+
-"Phone: "+phone+"\n"+
-"Delivery address: "+address+"\n\n"+
-"PRODUCTS:\n"+items+"\n\n"+
-"TOTAL: $"+money(total)+"\n"+
-"Payment method: Cash App\n"+
-"Cash App: $"+CASH_APP_TAG+"\n"+
-"Order notes: "+(notes||"None")+
-"\n\nPayment must be manually verified by the shop.";
+if(error)throw error;
 
-window.location.href=
-"mailto:marckenssavois0@gmail.com?subject="+
-encodeURIComponent(subject)+
-"&body="+encodeURIComponent(body);
+const savedOrder=Array.isArray(data)?data[0]:data;
+
+if(!savedOrder||!savedOrder.order_id||!savedOrder.payment_expires_at){
+throw new Error("The order was not confirmed by the database.");
+}
+
+cart=[];
+renderCart();
 
 $("checkoutMessage").textContent=
-"Your email app will open with your order details. Send the email to submit your order.";
+"YOUR ORDER WAS SUBMITTED SUCCESSFULLY!";
+
+$("checkoutForm").reset();
+
+startPaymentCountdown(
+savedOrder.payment_expires_at,
+savedOrder.order_id
+);
+
+}catch(error){
+console.error("Order submission error:",error);
+
+$("checkoutMessage").textContent=
+"Order could not be submitted: "+error.message;
+
+$("paymentCountdown").hidden=true;
+
+}finally{
+button.disabled=false;
+button.textContent="SUBMIT MY ORDER";
+}
 });
 
 // IMAGE UPLOAD
@@ -836,7 +918,6 @@ btn.disabled=true;
 $("productAdminMessage").textContent="Saving product...";
 
 try{
-
 if(productImageFile){
 image=await uploadImage(
 productImageFile,
@@ -1010,11 +1091,9 @@ $("sectionAdminMessage").textContent="Saving homepage pictures...";
 if(btn)btn.disabled=true;
 
 try{
-
 const records=[];
 
 for(let i=0;i<homeSections.length;i++){
-
 const slot=homeSections[i].slot;
 const title=$("sectionTitle"+i).value.trim();
 const description=$("sectionDescription"+i).value.trim();
